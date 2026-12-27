@@ -9,7 +9,7 @@
 **👉 [v1.8.16-dev Release 下載頁](https://github.com/oink3388-IoT/Embat-Next/releases/tag/v1.8.16-dev)**（測試版 / Pre-release）
 
 - **Docker image tar（安裝用這個）**：[emba-thesis-platform-next-1.8.16-dev.tar](https://github.com/oink3388-IoT/Embat-Next/releases/download/v1.8.16-dev/emba-thesis-platform-next-1.8.16-dev.tar)
-- **說明書 PDF**：在 [Release 資產](https://github.com/oink3388-IoT/Embat-Next/releases/tag/v1.8.16-dev) 下載（66 頁）；HTML 版也在本 repo：[docs/manual-1.8.16-dev.html](docs/manual-1.8.16-dev.html)（每次更新同步放本 repo）
+- **說明書 PDF**：[EMBA-Thesis-Platform-Manual-1.8.16-dev.pdf](https://github.com/oink3388-IoT/Embat-Next/releases/download/v1.8.16-dev/EMBA-Thesis-Platform-Manual-1.8.16-dev.pdf)（66 頁）；HTML 版也在本 repo：[docs/manual-1.8.16-dev.html](docs/manual-1.8.16-dev.html)（每次更新同步放本 repo）
 - `emba-next-bat-1.8.16-dev.zip` — Windows 啟動/停止/備份 bat（Release 資產）
 - `emba-thesis-platform-next-1.8.16-dev-source.tar.gz` — 原始碼＋Dockerfile＋docker-compose.yml（Release 資產，想自己 build image 時用）
 
