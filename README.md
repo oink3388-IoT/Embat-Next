@@ -1,0 +1,62 @@
+# Embat-Next — EMBA 論文寫作平台 NEXT 測試版（Docker）
+
+> **版本：1.8.16-dev（測試版 / Pre-release）**
+> 本 repo 發布 NEXT 隔離測試版，**尚未合併、未部署雲端**。
+> 雲端正式版仍為 **v1.6.11**：https://thesis.stevewang1122.com/ ，正式 Docker 版在 Embat repo。本 repo 與正式版完全分開，測試不會碰到正式資料。
+
+## 下載（Release 資產）
+
+- `emba-thesis-platform-next-1.8.16-dev-source.tar.gz` — 原始碼＋Dockerfile＋docker-compose.yml（本機 build image `emba-thesis-platform-next:1.8.16-dev`）
+- `emba-next-bat-1.8.16-dev.zip` — Windows 啟動/停止/備份 bat
+- `EMBA論文寫作平台_用戶使用手冊_1.8.16-dev測試版.pdf` — 用戶使用手冊（66 頁）
+
+說明書 HTML 版也在本 repo：`docs/manual-1.8.16-dev.html`（每次更新同步放本 repo）。
+
+## 安裝（Windows + Docker Desktop）
+
+1. 安裝並啟動 Docker Desktop，等它顯示 Running。
+2. 解壓原始碼 tar.gz 到一個資料夾，bat zip 解壓到同一資料夾。
+3. 執行 `start-next.bat`：找不到 image 時自動用原始碼 build（首次需要幾分鐘），啟動後開啟 http://localhost:8001
+4. 首次登入 `admin` / `admin`，登入後強制改密碼。
+
+不用 bat 也可以在資料夾內執行：
+
+```powershell
+docker compose up -d --build
+```
+
+- 網址：http://localhost:8001
+- Container：`emba-thesis-next`；Volume：`emba-next-data`（資料持久化，更新 image 不遺失）
+- 與正式 Docker 版（8000 / emba-data）隔離，可並存。
+
+## 更新
+
+```powershell
+docker compose down
+docker rm -f emba-thesis-next
+# 換上新版原始碼後
+docker compose up -d --build
+```
+
+資料在 volume `emba-next-data`，更新不影響既有論文。**不要**執行 `docker compose down -v`，那會刪掉資料 volume。
+
+## 停止與備份
+
+- 停止：`stop-next.bat` 或 `docker compose down`
+- 備份：`backup-next.bat`（備份 volume 資料）；也建議定期在平台內匯出封存 JSON 與文獻 bundle。
+
+## 版本說明（1.8.16-dev 重點）
+
+- 引用引擎：敘述式/括號式引用、文獻類型八種、APA 7 組裝＋斜體、APA 檢查＋DOI 重抓、APA 排序
+- 文獻多附件、引用標記可點開 PDF、純文字引用轉標記、表說去重＋草稿清理
+- 論文檢查：無支撐主張、文獻描述一致性、訪談大綱對應、文體掃描、送審前檢查清單
+- AI 評審模式、AI 紀錄原文彈出＋採納比對、外部 AI PDF 匯入
+- 48 章論文框架、章節拖拉排序（編號用戶自編）
+
+詳細操作見說明書 PDF。
+
+## 注意
+
+- 本版為測試版，功能與格式仍可能調整；重要論文請保留 Word 母版與封存備份。
+- AI 功能為 BYOK（自備 LLM API 金鑰），平台不提供金鑰；金鑰只存本機資料庫，不要分享。
+- 問題回報請附版本號（頁尾顯示）與截圖。

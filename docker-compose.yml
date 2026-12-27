@@ -1,0 +1,24 @@
+# EMBA 論文寫作平台 — Docker 單機版（NEXT 隔離測試，1.8.16-dev）
+# 用法：docker compose up -d --build → 開 http://localhost:8001
+# （首次 admin / admin，登入後強制改密碼）
+# 隔離設計：host port 8001、container emba-thesis-next、volume
+# emba-next-data，與正式 Docker 版（8000 / emba-data）完全分開，
+# 測試不會碰到正式資料。next 專案沒有 start.bat（那是正式
+# Docker/Embat 發行包的安裝腳本），請直接用 docker compose。
+services:
+  emba-thesis-next:
+    image: emba-thesis-platform-next:1.8.16-dev
+    build: .
+    container_name: emba-thesis-next
+    ports:
+      - "8001:8000"
+    volumes:
+      - emba-next-data:/data
+    restart: unless-stopped
+    environment:
+      # 如需改用 PostgreSQL，取消下一行註解並填連線字串（預設 SQLite 存 volume）
+      # DATABASE_URL: postgresql://user:pass@host:5432/dbname
+      SEED_ADMIN: "1"
+
+volumes:
+  emba-next-data:

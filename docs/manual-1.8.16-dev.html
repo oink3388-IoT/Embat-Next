@@ -1,0 +1,666 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><title>EMBA 論文寫作平台 用戶使用手冊 1.8.16-dev 測試版（Docker 本機版）</title><style>
+@page{size:A4;margin:18mm 17mm 18mm;
+ @top-left{content:"EMBA 論文寫作平台 用戶使用手冊 1.8.16-dev 測試版";font-family:'Noto Sans CJK TC',sans-serif;font-size:8.5pt;color:#8a7f6a;border-bottom:.6pt solid #d8cfbc;padding-bottom:2mm;vertical-align:bottom}
+ @top-right{content:"by STEVE IOT WORKSHOP";font-family:'Noto Sans CJK TC',sans-serif;font-size:8.5pt;color:#8a7f6a;border-bottom:.6pt solid #d8cfbc;padding-bottom:2mm;vertical-align:bottom}
+ @bottom-left{content:"1.8.16-dev 測試版（尚未部署正式版）";font-family:'Noto Sans CJK TC',sans-serif;font-size:8.5pt;color:#8a7f6a;vertical-align:top}
+ @bottom-center{content:"— " counter(page) " —";font-family:'Noto Sans CJK TC',sans-serif;font-size:8.5pt;color:#8a7f6a;vertical-align:top}}
+@page cover{margin:0;@top-left{content:none;border:none}@top-right{content:none;border:none}@bottom-left{content:none}@bottom-center{content:none}}
+*{box-sizing:border-box;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+body{margin:0;font-family:'Noto Sans CJK TC','Noto Sans',sans-serif;color:#2b2b2b;font-size:10.5pt;line-height:1.58}
+.cover{page:cover;height:297mm;background:#16283f;color:#f5efdd;text-align:center;padding:44mm 20mm 20mm;page-break-after:always}
+.cover h1{color:#fff;font-size:30pt;margin:6mm 0}.cover .sub{font-size:15pt;color:#d8cfbc}.cover .rule{width:30mm;height:1.2mm;background:#c9a227;margin:9mm auto}
+.cover .meta{font-size:13pt;line-height:2}.cover .small{color:#b9ac8d}
+.cover .notice{background:#22344f;border:.8pt solid #c9a227;border-radius:2mm;padding:4mm 5mm;margin:10mm 4mm 0;text-align:left;font-size:10.5pt;line-height:1.7;color:#f5efdd}
+h1{font-family:'Noto Serif CJK TC',serif;color:#16283f;font-size:19pt;margin:7mm 0 3mm;line-height:1.3;page-break-after:avoid}
+h1:first-of-type{margin-top:0}
+h2{font-family:'Noto Serif CJK TC',serif;color:#16283f;font-size:13.5pt;margin:5mm 0 1.5mm;border-left:4pt solid #c9a227;padding-left:3mm;page-break-after:avoid}
+h3{color:#16283f;font-size:11.5pt;margin:4mm 0 1.5mm;page-break-after:avoid}
+p{margin:0 0 2.5mm}ul,ol{margin:0 0 3mm;padding-left:6mm}li{margin-bottom:1.2mm}
+table{width:100%;border-collapse:collapse;margin:2mm 0 4mm;font-size:9.5pt}
+th{background:#16283f;color:#fff;text-align:left;padding:1.7mm}td{border-bottom:.6pt solid #ddd3bd;padding:1.7mm;vertical-align:top}
+tr{page-break-inside:avoid}
+code,.mono{font-family:monospace;background:#f3efe4;padding:.3mm 1.2mm;border-radius:1mm;font-size:9.5pt;word-break:break-all}
+.box{background:#f7f3e8;border:.8pt solid #d8cfbc;border-radius:2mm;padding:3mm 4mm;margin:3mm 0;page-break-inside:avoid}
+.warn{background:#fdf0ec;border:.8pt solid #d99a86;border-radius:2mm;padding:3mm 4mm;margin:3mm 0;page-break-inside:avoid}
+.ok{background:#eef5ee;border:.8pt solid #9dbb9d;border-radius:2mm;padding:3mm 4mm;margin:3mm 0;page-break-inside:avoid}
+.small{font-size:9pt;color:#666}.toc{font-size:11pt;line-height:1.9;list-style:none;padding-left:2mm}
+a{color:#7a5f0e;text-decoration:none}
+figure{margin:3mm 0 4mm;page-break-inside:avoid}figure img{width:100%;display:block;border:.6pt solid #d8cfbc;border-radius:2mm}
+figure img.mid{width:80%;margin:0 auto}figure img.narrow{width:46%;margin:0 auto}
+figcaption{font-size:9pt;color:#666;text-align:center;margin-top:1.5mm;line-height:1.45}
+</style></head><body><section class="cover"><p class="sub">by STEVE IOT WORKSHOP</p><h1>EMBA 論文寫作平台</h1><p class="sub">用戶使用手冊</p><div class="rule"></div>
+<p class="meta">版本 1.8.16-dev（測試版）· Docker 本機版<br>2026 年 12 月 28 日</p>
+<div class="notice"><b>測試版聲明：</b>本手冊對應 next 隔離開發專案 <b>1.8.16-dev 測試版</b>（Docker 本機版，http://localhost:8001），<b>尚未合併、尚未部署到雲端正式版</b>；雲端正式版仍為 v1.6.11（https://thesis.stevewang1122.com），本手冊新功能在雲端看不到屬正常，其手冊未被本冊覆寫。本版功能須經 Steve 本機測試確認後，才決定是否合併發布；測試期間畫面與功能可能調整，正式論文請另行下載封存保存，不要只依賴測試版環境。Docker 安裝、更新與備份見卷首「Docker 本機版快速開始」。</div>
+<p style="margin-top:20mm" class="small">© 2026 STEVE IOT WORKSHOP. All rights reserved.</p></section><h1>目錄</h1>
+<ul class="toc">
+<li>Docker 本機版快速開始（安裝、更新、備份）</li>
+<li>1　平台簡介與功能總覽</li><li>2　註冊、登入與新手引導</li><li>3　總覽頁：論文資料與進度</li>
+<li>4　寫作：章節樹、草稿編輯與自動儲存</li><li>5　編輯器圖表插入（圖片與表格）</li>
+<li>6　引用標記與本章參考文獻表</li><li>7　文獻管理</li>
+<li>8　AI 輔助與自備金鑰設定</li><li>9　AI 紀錄與使用揭露</li><li>10　原創性自我檢查</li><li>11　論文檢查</li>
+<li>12　Word 匯出與匯入</li><li>13　教授唯讀分享連結與段落批註</li><li>14　版本快照、回收桶與自動備份</li>
+<li>15　封存與清空</li><li>16　任務與筆記</li>
+<li>17　管理員功能</li><li>18　常見問題與故障排除</li><li>19　學術誠信提醒與已知限制</li><li>20　送審前檢查清單與 AI 評審</li><li>附錄　版本紀錄</li></ul>
+<div class="box"><b>1.8.16-dev 測試版重點</b>（雲端正式版 v1.6.11 尚無以下功能，待 Steve 本機測試後決定合併；Docker 安裝見卷首快速開始）：
+<table><tr><th style="width:16%">版本</th><th>新增功能</th></tr>
+<tr><td>1.8.0</td><td>新手引導（2.4）、登入鎖定（2.5）、範例章節樹（4.4）、自動儲存（4.5）、全文搜尋取代（4.6）、編輯器圖表插入（第 5 章）、教授分享批註（第 13 章）、快照／回收桶／自動備份（第 14 章）、管理健康告警（17.6）</td></tr>
+<tr><td>1.8.1–1.8.2</td><td>文獻包含 PDF（7.6）、AI 自訂提示詞／一般詢問／幻覺防護（8.5）、一鍵 48 章論文架構（3.4）</td></tr>
+<tr><td>1.8.3–1.8.7</td><td>章節拖拉排序＋✎ 改名，編號用戶自編（4.7）</td></tr>
+<tr><td>1.8.8–1.8.11</td><td>Word 匯出修復：表說不重複、目錄黑字、關鍵字粗體、編號對齊（12.4）</td></tr>
+<tr><td>1.8.12–1.8.13</td><td>外部 AI 問答 PDF 匯入 AI 紀錄，含章節定稿逐節切分（9.4）</td></tr>
+<tr><td>1.8.14</td><td>表說去重＋草稿清理（4.8、12.4）、APA 檢查＋DOI 重抓（7.8）、文獻多附件（7.9）、引用 chip＋純文字轉標記（6.6）</td></tr>
+<tr><td>1.8.15</td><td>敘述式／括號式引用（6.5）、文獻類型八種（7.7）、APA 排序（6.4）、引用交叉核對（11.10）</td></tr>
+<tr><td>1.8.16</td><td>B1–B4 檢查（11.6–11.9）、送審前清單＋AI 評審（第 20 章）、AI 紀錄原文彈出＋採納比對（9.5）</td></tr></table>
+<b>截圖說明：</b>新功能截圖為 1.8.14–1.8.16-dev 隔離測試環境真實擷取（示範帳號、示範論文，無真實個資與金鑰，圖說註明版本；1.8.14／1.8.15 截圖側欄尚無 1.8.16 新增的送審檢查／AI 評審兩頁）。既有章節截圖沿用先前手冊，側欄新頁未反映在舊截圖中，以對應新章節截圖為準。
+<br><b>截圖待補（轉正發布前補擷，不以示意圖代替）：</b>Docker 啟動／首次登入（卷首）、48 章框架表單（3.4）、拖曳指示線（4.7）、純文字轉標記預覽（6.6）、文獻多附件清單（7.9）、AI 自訂提示設定（8.5）、外部 AI PDF 匯入預覽（9.4）、訪談大綱編輯（11.8）、文體掃描（11.9），及先前待補的修改密碼卡片（8.4）、Word 匯入預覽三模式（12.3）、儲存空間管理（17.5）；上述功能已有文字與畫面說明。Word F9 的 SEQ 重編號／圖目錄收錄待 Steve 在 Microsoft Word 實測（5.4）。</div>
+
+<h1>Docker 本機版快速開始（安裝、更新、備份）</h1>
+<p>本手冊對應 <b>1.8.16-dev 測試版</b>，以 Docker 在自己電腦（Windows 為主）本機運行，與正式版完全隔離：</p>
+<table><tr><th style="width:22%">項目</th><th>NEXT 測試版（本手冊）</th><th>正式版（對照，勿混用）</th></tr>
+<tr><td>網址</td><td><code>http://localhost:8001</code></td><td>雲端 https://thesis.stevewang1122.com（v1.6.11）；正式 Docker 版 port 8000</td></tr>
+<tr><td>image</td><td><code>emba-thesis-platform-next:1.8.16-dev</code></td><td>正式版 image（Embat 發行包）</td></tr>
+<tr><td>container</td><td><code>emba-thesis-next</code></td><td>正式版 container</td></tr>
+<tr><td>資料 volume</td><td><code>emba-next-data</code></td><td><code>emba-data</code>（不會互碰）</td></tr></table>
+<div class="warn"><b>測試版定位：</b>1.8.16-dev 尚未合併、<b>尚未部署到雲端正式版</b>（雲端仍為 v1.6.11，本手冊新功能在雲端看不到屬正常）。功能與畫面可能依測試結果調整；正式論文請另行下載封存保存，不要只依賴測試版環境。</div>
+<h2>安裝與第一次啟動</h2>
+<ol><li>安裝並開啟 <b>Docker Desktop</b>，等它顯示 Running。</li>
+<li>把三個腳本 <code>start-next.bat</code>、<code>stop-next.bat</code>、<code>backup-next.bat</code> 放在 next 專案資料夾（有 <code>docker-compose.yml</code> 的那層），或與 <code>emba-thesis-platform-next-1.8.16-dev.tar</code> 同一層，兩種都可以，腳本自動判斷。</li>
+<li>雙擊 <code>start-next.bat</code>：image 不存在時先從同層 tar 載入，找不到 tar 就用原始碼 build（首次需要幾分鐘）；啟動後自動開瀏覽器到 <code>http://localhost:8001</code>。</li>
+<li>首次登入 <code>admin</code> / <code>admin</code>，登入後強制改密碼。之後註冊同學帳號、核准流程見第 2、17 章。</li></ol>
+<p>不用 bat 也可以，在專案資料夾執行 <code>docker compose up -d --build</code>，再開 <code>http://localhost:8001</code>。手機不能跑 Docker；手機只能用瀏覽器連電腦開著的本機版（同區網）或雲端正式版。</p>
+<div class="box"><b>畫面說明（截圖待補）：</b>Docker Desktop 啟動畫面、start-next.bat 執行視窗與首次登入改密碼畫面（轉正發布前補擷，不以示意圖代替）。</div>
+<h2>停止</h2>
+<p>雙擊 <code>stop-next.bat</code>（或 <code>docker compose down</code>）：只停 container，資料 volume <code>emba-next-data</code> 保留，下次啟動接續使用。</p>
+<div class="warn"><b>不要執行 <code>docker compose down -v</code></b>：<code>-v</code> 會把測試資料 volume 一起刪掉，論文、文獻與上傳檔案全部消失且無法復原（除非事先備份）。</div>
+<h2>更新到新版（git pull 流程）</h2>
+<p>在 next 專案資料夾依序執行，資料 volume 不受影響：</p>
+<ol><li><code>git pull</code></li>
+<li><code>docker compose down</code></li>
+<li><code>docker rm -f emba-thesis-next</code>（避免舊 container 名稱衝突；沒有舊 container 時此步報錯可忽略）</li>
+<li><code>docker compose up -d --build</code></li>
+<li>開 <code>http://localhost:8001</code>，確認頁尾版號為新版；畫面沒變先按 Ctrl+Shift+R 強制重新整理。</li></ol>
+<p>用 tar 更新者：把新版 tar 與新版三個 bat 放同層，雙擊 <code>start-next.bat</code>，腳本會載入新 image 啟動。bat 內的 IMAGE／TAR 版號與 image tag 綁定，換版請整組換新 bat，不要只換 tar。</p>
+<h2>備份與還原</h2>
+<p>雙擊 <code>backup-next.bat</code>，在 <code>backup-日期時間\</code> 資料夾產生兩份：(1) image tar（<code>docker save</code>，約 87 MB）；(2) 資料 volume 壓縮檔 <code>emba-next-data-時間戳.tar.gz</code>。建議每次更新前、與重要寫作節點後各備份一次，並把備份資料夾複製到另一顆硬碟或雲端硬碟。</p>
+<table><tr><th style="width:18%">還原</th><th>指令（在備份檔所在資料夾執行，還原前先 stop-next.bat）</th></tr>
+<tr><td>image</td><td><code>docker load -i emba-thesis-platform-next-1.8.16-dev.tar</code></td></tr>
+<tr><td>資料</td><td><code>docker volume create emba-next-data</code> 後執行 <code>docker run --rm -v emba-next-data:/data -v "%CD%":/backup alpine tar xzf /backup/emba-next-data-時間戳.tar.gz -C /data</code></td></tr></table>
+<p>平台內的版本快照、自動備份與封存（第 14、15 章）保護的是論文內容層級；Docker 備份保護的是整個本機環境。兩者都要留，不能互相取代。</p>
+<h2>常見啟動問題</h2>
+<table><tr><th style="width:34%">症狀</th><th>處理</th></tr>
+<tr><td>bat 顯示 Docker 沒有在跑</td><td>先開 Docker Desktop，等 Running 後重跑 bat。</td></tr>
+<tr><td>8001 port 被占用、啟動失敗</td><td>關掉占用程式；或改 <code>docker-compose.yml</code> 的 ports 左邊數字（如 <code>8002:8000</code>），網址跟著改。</td></tr>
+<tr><td>container 名稱衝突</td><td><code>docker rm -f emba-thesis-next</code> 後再 <code>docker compose up -d</code>；volume 資料保留。</td></tr>
+<tr><td>build 很慢或下載失敗</td><td>多半是網路／DNS；換網路或稍後再試。已有 tar 放同層時，start 會直接 load 不 build。</td></tr>
+<tr><td>更新後畫面還是舊版</td><td>確認頁尾版號；Ctrl+Shift+R 強制重新整理；仍舊版表示 container 沒換新，照更新流程重跑並確認 <code>--build</code> 有執行。</td></tr></table>
+<h1>1　平台簡介與功能總覽</h1>
+<p>EMBA 論文寫作平台是專為碩士論文寫作設計的雲端工作區，正式版網址為 https://thesis.stevewang1122.com（目前為 v1.6.11）；本手冊對應的是 <b>1.8.16-dev 測試版</b>（Docker 本機版 http://localhost:8001，安裝見卷首快速開始），尚未合併、尚未部署到雲端正式版，功能待 Steve 本機測試確認後才決定合併（見封面聲明）。每位使用者申請自己的帳號，經管理員核准後登入使用；草稿、文獻、AI 紀錄各自獨立、互不可見。平台把論文寫作的完整流程整合在一起：章節草稿、文獻管理與引用、AI 輔助與使用紀錄、原創性自我檢查、論文檢查、Word 匯出匯入，讓你從第一章寫到口試定稿都在同一個地方完成。系統由 STEVE IOT WORKSHOP 開發維護，登入頁、側邊欄與匯出文件均標示品牌與版次。</p>
+<table><tr><th style="width:26%">功能區</th><th>用途</th></tr>
+<tr><td>總覽</td><td>論文基本資料、寫作進度統計、匯出／匯入 Word、封存與清空</td></tr>
+<tr><td>寫作</td><td>左側章節階層樹、全寬草稿編輯、狀態標記、引用標記插入、圖片／表格插入、自動儲存、全文搜尋取代、AI 輔助面板</td></tr>
+<tr><td>文獻</td><td>DOI／BibTeX／RIS／手動建文獻、PDF 上傳（雲端儲存）、標籤與搜尋、批次操作、匯出</td></tr>
+<tr><td>AI 紀錄</td><td>每次 AI 使用自動留痕、採納確認、產生揭露聲明、Markdown 匯出</td></tr>
+<tr><td>原創性檢查</td><td>送 Turnitin 前的自我檢查：草稿與自己文獻庫重疊、引用完整性、重複段落（不等同 Turnitin，見第 10 章）</td></tr>
+<tr><td>論文檢查</td><td>論證一致性、圖表管理、引用品質、章節字數配比四項本機自查（不等同 Turnitin，見第 11 章）</td></tr>
+<tr><td>任務／筆記</td><td>寫作任務清單與研究筆記</td></tr>
+<tr><td>分享與批註</td><td>教授唯讀分享連結（免註冊檢視進度）、段落批註與處理追蹤（1.8.0-dev 新增，見第 13 章）</td></tr>
+<tr><td>版本與備份</td><td>版本快照／diff／單章還原、回收桶、自動定期備份（1.8.0-dev 新增，見第 14 章）</td></tr>
+<tr><td>設定</td><td>填入自己的 LLM 金鑰（平台不提供金鑰）</td></tr>
+<tr><td>管理</td><td>僅管理員可見：帳號申請核准、同學帳號管理、停用／刪除、配額、重設密碼、已刪除用戶備份</td></tr></table>
+<p>建議的第一次使用順序：申請帳號並等待管理員核准 → 登入後依總覽頁「新手引導：六步上手」進行（見 2.4）→ 填論文基本資料 → 有既有草稿者匯入 Word、從零開始者新增章節 → 建文獻並練習插入引用 → 設定 AI 金鑰 → 開始寫作 → 每完成一章或送正式比對前，跑一次原創性自我檢查（第 10 章）與論文檢查（第 11 章）。以下各章依此順序詳細說明。</p><h1>2　註冊、登入與新手引導</h1>
+<h2>2.1　申請帳號（需管理員核准）</h2>
+<p>為避免陌生人任意註冊，新同學須先申請帳號，經管理員核准後才能登入：</p>
+<ol><li>開啟本機測試版 http://localhost:8001（雲端正式版為 https://thesis.stevewang1122.com，帳號不互通），在登入頁點「註冊」。本機版首次可用 admin／admin 登入後強制改密碼（見卷首快速開始）。</li>
+<li>填入 email、密碼與顯示名稱（建議用真實姓名，方便管理員辨識），按「申請帳號」送出。</li>
+<li>送出後畫面會顯示「等待管理員核准」。此時帳號尚不能登入，請等管理員審核；核准後即可用同一組 email＋密碼登入，不需重新註冊。</li>
+<li>若申請未通過，登入時會顯示「帳號申請未通過」。如認為是誤判，請聯絡管理員 Steve 說明身分後再處理。</li>
+<li>之後每次使用以同一組 email＋密碼登入。</li></ol>
+<div class="box"><b>注意</b>　既有帳號不受核准機制影響，可照常登入。密碼請自行妥善保管，不要與他人共用帳號——你的草稿與文獻只屬於你的帳號。忘記密碼請聯絡管理員重設，會取得一組臨時密碼。</div>
+<h2>2.2　換帳號註冊與登入身分確認</h2>
+<p>在同一台電腦或瀏覽器換另一個 email 申請新帳號時，系統會在送出註冊前自動清除舊的登入狀態，註冊完成後停留在登入頁並顯示等待核准，不會沿用前一位使用者的身分。若目前已有帳號登入，登入／註冊頁會顯示目前登入者的姓名、email 與身分（研究生／管理員），並提供登出按鈕；要換帳號請先確認顯示的身分，必要時先登出再註冊或登入，避免混淆。</p>
+<h2>2.3　介面導覽</h2>
+<p>登入後左側是深藍色側邊欄，由上而下為：總覽、寫作（可展開章節樹）、文獻、AI 紀錄、原創性檢查、論文檢查、任務／筆記、論文檢查、送審檢查、AI 評審、任務與筆記、分享與批註、版本與備份、設定，管理員另有「管理」（送審檢查與 AI 評審為 1.8.16-dev 新增，見第 20 章）。側邊欄底部顯示你的姓名與身分（研究生／管理員）、登出按鈕，以及「by STEVE IOT WORKSHOP」版次與版權宣告小字。側邊欄右緣可拖曳調整寬度，雙擊回復預設；手機版會自動改為頂部導覽。</p>
+<h2>2.4　新手引導：六步上手（1.8.0-dev 新增）</h2>
+<p>註冊核准後第一次登入，總覽頁上方會出現「新手引導：六步上手」：填論文基本資料、匯入 Word 或直接開始寫作、加入文獻、寫作並插入引用標記、跑論文檢查與原創性自我檢查、匯出 Word 交給指導教授。每步有「前往」按鈕直接跳到對應頁面；完成狀態自動偵測（例如填好基本資料、加了文獻就會打勾），進度顯示在右上角。不想看可按「先隱藏」，之後可重新顯示。完成狀態只存在這台裝置的瀏覽器，換裝置登入會重新顯示，論文資料本身不受影響。</p>
+<figure><img src="images/manual-1.8.0-dev-01-onboarding.png" alt="案例圖 2-1　總覽頁「新手引導：六步上手」（全新示範帳號，0/6）。每步「前往」跳到對應頁面，完成自動打勾。"><figcaption>案例圖 2-1　總覽頁「新手引導：六步上手」（全新示範帳號，0/6）。每步「前往」跳到對應頁面，完成自動打勾。</figcaption></figure>
+<h2>2.5　登入失敗鎖定與 session 有效期（1.8.0-dev 新增）</h2>
+<p>密碼連續輸錯多次，帳號會暫時鎖定（畫面顯示剩餘分鐘數），鎖定期間即使密碼正確也無法登入，請等時間到再試；忘記密碼請聯絡管理員重設。帳號不存在與密碼錯誤顯示同一訊息，避免他人探測帳號。登入後 session 有效期 24 小時，逾時需重新登入；草稿有自動儲存保護（見 4.5），不會因逾時遺失。</p>
+<figure><img src="images/manual-1.8.0-dev-02-login-lockout.png" alt="案例圖 2-2　登入失敗次數過多，帳號暫時鎖定 15 分鐘（隔離測試環境實擷）。"><figcaption>案例圖 2-2　登入失敗次數過多，帳號暫時鎖定 15 分鐘（隔離測試環境實擷）。</figcaption></figure><h1>3　總覽頁：論文資料與進度</h1>
+<h2>3.1　論文基本資料</h2>
+<p>總覽頁的「論文基本資料」表單請先填好：中文題目、英文題目、作者姓名、學號、學程／系所、指導教授（尚未確定可空白）、研究架構。這些資料會用在匯出 Word 的封面，填一次即可，之後修改也會同步。按「儲存」生效。若你有既有 Word 草稿，也可以先匯入（見 12.1），封面上的中英文題目、指導教授、姓名、學號、學程會自動填入空白欄位，不必手打。</p>
+<h2>3.2　進度統計</h2>
+<p>總覽頁上方統計卡顯示草稿總字數、章節完成狀況、文獻數量、AI 紀錄待確認數、今日 AI 使用量等，幫助你掌握整體進度。章節完成度依寫作頁的狀態標記計算（見 4.3）。</p>
+<figure><img src="images/ch03-overview.jpg" alt="案例圖 3-1　總覽頁：上方統計卡看進度，下方論文基本資料填一次、匯出封面自動帶入。"><figcaption>案例圖 3-1　總覽頁：上方統計卡看進度，下方論文基本資料填一次、匯出封面自動帶入。</figcaption></figure>
+
+<h2>3.3　總覽頁的其他功能</h2>
+<ul><li>匯出 Word：把整篇論文打包成 .docx（詳見第 12 章）。</li>
+<li>匯入 Word：上傳既有 .docx 草稿，自動拆章節與解析參考文獻（詳見第 12 章）。</li>
+<li>封存與清空：把目前論文打包封存後清空系統，載入新論文（詳見第 15 章）。</li>
+<li>新手引導：第一次登入的六步上手清單（見 2.4）。</li></ul>
+<h2>3.4　一鍵生成全篇論文架構（48 章，1.8.2-dev 新增）</h2>
+<p>新論文從零開始時，總覽頁「一鍵生成全篇論文架構」：填研究生姓名、學號、論文名稱（中英）、指導教授、系所專班、研究架構與關鍵字，一次建立基本資料＋<b>48 個章節</b>（摘要、Abstract、第 1–6 章、參考文獻、附錄 A–D）。每節只有【待撰寫】撰寫指引佔位，<b>沒有代寫內容</b>，文獻維持空白不動；同時掛上淨化版內建論文母版（<code>論文格式範本_全文.docx</code>，封面帶入你的資料、含目錄／圖目錄／表格目錄欄位），Word 匯出立即可用（見第 12 章）。</p>
+<div class="warn"><b>已有章節時</b>會警告先封存，並須勾選確認取代；舊章節進回收桶（30 天可還原，見 14.2），文獻不動。已寫了內容才想重建框架者，務必先封存下載（第 15 章）。</div>
+<div class="box"><b>畫面說明（截圖待補）：</b>總覽頁「一鍵生成全篇論文架構」表單與生成後 48 章節樹。</div><h1>4　寫作：章節樹、草稿編輯與自動儲存</h1>
+<h2>4.1　章節階層樹</h2>
+<p>左側邊欄「寫作」右側箭頭可展開章節樹。章與附錄靠左對齊、「第X節」或 x.y 編號的節自動縮排一層，各層彼此對齊；每項右側顯示字數，有目標字數時另顯示進度百分比。點任一章節即在右側開啟編輯，目前編輯中的章節以金色高亮。滑鼠移到章節上會出現上移／下移／刪除按鈕，可調整順序。</p>
+<figure><img src="images/ch04-writing.jpg" alt="案例圖 4-1　寫作頁：左側章節樹依層級縮排並顯示字數，點章節在右側編輯，目前章節金色高亮。"><figcaption>案例圖 4-1　寫作頁：左側章節樹依層級縮排並顯示字數，點章節在右側編輯，目前章節金色高亮。</figcaption></figure>
+
+<h2>4.2　新增章節</h2>
+<ol><li>展開章節樹，在樹底部輸入框填章節標題（例如「第一章 緒論」「1.1 研究背景」），按 Enter 或新增按鈕。</li>
+<li>新章節建立後會自動開啟，可立即開始寫。</li>
+<li>建議先把整篇論文的章節骨架建好，再逐章填內容。</li></ol>
+<h2>4.3　草稿編輯與狀態標記</h2>
+<p>右側為全寬編輯器，上方顯示章節標題、狀態下拉選單與目前字數。狀態分為未開始／撰寫中／修訂中／完成，純粹是自己的進度標記，總覽頁依此統計，不影響內容與匯出。</p>
+<div class="box"><b>注意</b>　草稿會自動儲存（見 4.5），狀態顯示「已自動儲存」即可；引用標記與文獻表以「已儲存」的草稿為準，原創性自我檢查（第 10 章）同樣只檢查已儲存的草稿。</div>
+<h2>4.4　範例章節樹一鍵建立（1.8.0-dev 新增）</h2>
+<p>從零開始寫、還沒有章節時，寫作頁提供「建立範例章節樹」：一鍵建立標準 EMBA 結構 23 個章節（緒論／文獻探討／研究方法／研究結果與討論／結論與建議／參考文獻／附錄，含各節與預定要點）。已有章節時改為「附加範例章節樹（跳過重複）」：同名章節（忽略章節編號前綴）自動跳過並回報明細，不會產生重複章節。建立後章節標題與要點都可自由修改、刪除。</p>
+<figure><img class="mid" src="images/manual-1.8.0-dev-03-template-empty.png" alt="案例圖 4-2　空工作區的範例章節樹建立入口。"><figcaption>案例圖 4-2　空工作區的範例章節樹建立入口。</figcaption></figure><figure><img class="mid" src="images/manual-1.8.0-dev-04-template-created.png" alt="案例圖 4-3　範例章節樹建立完成（23 章節），左側章節樹與預定要點。"><figcaption>案例圖 4-3　範例章節樹建立完成（23 章節），左側章節樹與預定要點。</figcaption></figure>
+<h2>4.5　自動儲存草稿保護（1.8.0-dev 新增）</h2>
+<p>寫作頁停止輸入約 1.5 秒後自動儲存，不必再記得按「儲存草稿」（手動儲存按鈕保留）。狀態指示在編輯區上方與下方：編輯中／儲存中／「已自動儲存 HH:MM:SS」／失敗可重試。每次編輯同步寫一份本機備份（瀏覽器 localStorage，依使用者＋章節隔離）；切章節、切分頁、關閉瀏覽器時會把未存草稿送出。萬一儲存失敗或當機，重開該章會顯示「未存草稿」復原提示，由你決定還原或捨棄，系統不會自動覆蓋伺服器上的內容。儲存成功且內容一致才清除本機備份。</p>
+<div class="warn"><b>注意：</b>本機備份只存在這台裝置這個瀏覽器；換裝置或清除瀏覽器資料後，未存草稿無法復原。重要段落完成後，仍建議確認狀態顯示「已自動儲存」再離開。</div>
+<figure><img class="mid" src="images/manual-1.8.0-dev-05-autosave.png" alt="案例圖 4-4　寫作頁自動儲存狀態「已自動儲存 02:16:47」（編輯區右上與下方儲存列）。"><figcaption>案例圖 4-4　寫作頁自動儲存狀態「已自動儲存 02:16:47」（編輯區右上與下方儲存列）。</figcaption></figure>
+<h2>4.6　全文搜尋與取代（1.8.0-dev 新增）</h2>
+<p>寫作頁上方「全文搜尋取代」可跨所有章節搜尋關鍵詞，回傳命中總數、每章次數與上下文；點命中可跳轉到該章並選取文字。取代可選「取代這一處」或「全部取代」（全部取代前有確認框明示處數與不可復原，建議先建版本快照，見第 14 章）。引用標記 <code>{作者, 年 #ID}</code> 與圖表標記 <code>[[figure:id]]</code> 內的命中一律跳過並回報數量，不會改壞標記。搜尋／取代前系統會先把目前草稿存好，取代後同步編輯器內容，避免舊草稿覆寫取代結果。若取代位置已變動，系統回報請重新搜尋，不會硬改。</p>
+<figure><img class="mid" src="images/manual-1.8.0-dev-06-search-replace.png" alt="案例圖 4-5　全文搜尋取代：跨章節命中清單與上下文。"><figcaption>案例圖 4-5　全文搜尋取代：跨章節命中清單與上下文。</figcaption></figure>
+<h2>4.7　章節拖拉排序與 ✎ 改名（編號自己編，1.8.3–1.8.7-dev）</h2>
+<p>側欄章節樹與寫作頁「拖拉排序章節」面板都可拖 <b>⠿ 手把</b>（滑鼠＋觸控皆可）：拖到目標<b>上緣＝同層之前、中段＝成為其子章節</b>（連同子樹移動）、<b>下緣＝同層之後</b>，拖曳中顯示金色指示線／虛線框；箭頭上移／下移保留。深度最多 3 層，循環父層會被擋下。</p>
+<div class="box"><b>編號由你自己編（重要）：</b>拖拉只改順序與父層，<b>絕不更動章節標題</b>。早期版本的自動編號已移除（會亂編亂跳）；排序後請點該列 <b>✎</b> 改寫完整標題（含編號，Enter 存、Esc 取消），同一編輯列提供「刪除」（確認後進回收桶 30 天，見 14.2）。</div>
+<div class="box"><b>畫面說明（截圖待補）：</b>拖曳中的金色指示線／虛線框與 ✎ 編輯列。</div>
+<h2>4.8　重複圖說／表說行清理（1.8.14-dev 新增）</h2>
+<p>舊版匯入會把母版圖說／表說當內文寫進草稿，重複匯入就疊出好幾行一樣的表說。1.8.14-dev 起匯入不再寫入圖說行（見 12.4）；既有草稿的垃圾行用清理工具處理：寫作頁偵測到重複圖說／表說行時上方出現提示條，點「開啟圖說/表說清理工具」→ 預覽逐章列出將刪的行與理由 → 確認後刪除，<b>刪前自動建版本快照</b>（刪錯可還原，見 14.1），不會靜默自動清。字數統計已排除圖說／表說行，不再灌水。</p>
+<figure><img class="mid" src="images/manual-1.8.16-dev-01-caption-cleanup.png" alt="案例圖 4-6　寫作頁偵測到重複表說行，提示條與「開啟圖說/表說清理工具」；字數已排除圖說／表說行（1.8.14-dev 隔離測試環境實擷，示範論文）。"><figcaption>案例圖 4-6　寫作頁偵測到重複表說行，提示條與「開啟圖說/表說清理工具」；字數已排除圖說／表說行（1.8.14-dev 隔離測試環境實擷，示範論文）。</figcaption></figure><h1>5　編輯器圖表插入（圖片與表格）</h1>
+<p>1.8.0-dev 新增：在寫作頁直接插入圖片與簡單表格，不必為了加一張新圖就回 Word 修改再重新匯入。先講清楚邊界：</p>
+<table><tr><th style="width:50%">可以做</th><th>不能做／仍回 Word</th></tr>
+<tr><td>插入 PNG/JPG 圖片＋圖說；插入簡單表格（純文字儲存格）＋表說；自動編號（如圖 3-2、表 3-2）；內文插入圖表參照；匯出 Word 時寫入母版對應位置。</td>
+<td><b>不是所見即所得編輯器</b>：草稿仍是純文字，圖表以標記行表示，縮圖與編輯在草稿下方「本章圖表」清單。母版原有圖表的修改仍回 Word，再以「取代章節、保留文獻」或補掛母版流程更新（見 12.3）。合併儲存格、巢狀表格、公式、粗體斜體等富文本格式不在本功能範圍。</td></tr></table>
+<h2>5.1　插入圖片</h2>
+<ol><li>游標移到要插入位置的段落，點工具列「插入圖片」，選 PNG/JPG（建議小於 5 MB，硬上限 50 MB）。</li>
+<li>填圖說（不要自己打「圖 3-1」，編號由系統產生），調整寬度（佔版心 30–100%，預設 80%），確認插入。</li>
+<li>草稿出現標記行 <code>[[figure:編號]]</code> 代表圖片位置，請勿手動改標記內的數字。圖說不計入草稿字數，但納入原創性自我檢查。</li></ol>
+<figure><img class="mid" src="images/manual-1.8.0-dev-20-editor-figure-panel.png" alt="案例圖 5-1　插入圖片面板：選檔預覽、圖說與寬度設定（1.7.0-dev 階段實擷，該功能之後未變更，裁切）。"><figcaption>案例圖 5-1　插入圖片面板：選檔預覽、圖說與寬度設定（1.7.0-dev 階段實擷，該功能之後未變更，裁切）。</figcaption></figure><figure><img class="mid" src="images/manual-1.8.0-dev-18-editor-writing-toolbar-markers.png" alt="案例圖 5-2　寫作頁工具列與草稿中的圖表標記行；黃色提示為無法辨識標記與未放置圖表警告（裁切）。"><figcaption>案例圖 5-2　寫作頁工具列與草稿中的圖表標記行；黃色提示為無法辨識標記與未放置圖表警告（裁切）。</figcaption></figure>
+<h2>5.2　插入表格</h2>
+<ol><li>游標移到目標段落，點「插入表格」，選列×欄（上限 20 列×10 欄，第一列為表頭）。</li>
+<li>在格狀輸入框填純文字；也可從 Excel 複製貼上，系統自動拆欄並可擴增列欄。</li>
+<li>填表說後插入，草稿出現 <code>[[table:編號]]</code> 標記行。匯出時表說在表格上方、圖說在圖片下方。</li></ol>
+<figure><img class="mid" src="images/manual-1.8.0-dev-21-editor-table-editor.png" alt="案例圖 5-3　表格編輯器：列欄設定、格狀輸入與表說（裁切）。"><figcaption>案例圖 5-3　表格編輯器：列欄設定、格狀輸入與表說（裁切）。</figcaption></figure>
+<h2>5.3　本章圖表清單、參照與編號</h2>
+<ul><li>草稿下方「本章圖表」清單顯示縮圖／表格預覽，可改圖說表說、調寬度、再編輯表格、刪除（連帶移除草稿標記；圖片檔不自動刪，進儲存空間管理由管理員勾選，見 17.5）。</li>
+<li>編號依章自動產生，會跳過母版既有圖表已佔用的編號，不重用已刪號碼；最終編號以清單顯示為準。</li>
+<li>內文參照用工具列「插入圖表參照」插入「圖 3-2」純文字。編號之後若變更，平台<b>不自動改寫內文</b>，論文檢查頁會提示參照可能過期，請人工修正。</li>
+<li>標記行被刪掉＝圖表變「未放置」，匯出不會出現；警告列可重新插入或刪除。標記改壞會出現無法辨識警告，不會讓草稿遺失。</li></ul>
+<figure><img class="mid" src="images/manual-1.8.0-dev-19-editor-chapter-figure-list.png" alt="案例圖 5-4　「本章圖表」清單：縮圖、編號、圖說編輯、寬度與插入參照／刪除（裁切）。"><figcaption>案例圖 5-4　「本章圖表」清單：縮圖、編號、圖說編輯、寬度與插入參照／刪除（裁切）。</figcaption></figure>
+<h2>5.4　Word 匯出與目錄更新（重要）</h2>
+<ol><li>匯出時平台圖表寫入母版標記段落位置，沿用母版圖說樣式與表格框線；無母版時退回一般格式，圖表仍寫入並顯示警告（匯出模式見第 12 章）。</li>
+<li><b>圖目錄／表格目錄不會自動更新</b>：在 Word 開啟匯出檔後全選（Ctrl+A）再按 <b>F9</b> 更新目錄、圖目錄與表格目錄欄位，並檢查編號。</li>
+<li>母版圖說帶 SEQ 欄位時，平台圖說鏡射同一欄位結構供目錄收錄；新圖表插在同章母版既有圖表之前時，F9 後編號可能依位置重編，匯出完成訊息會警告——以 Word 更新後的編號為準，並回平台核對內文參照。</li>
+<li>缺圖、壞標記、重複標記匯出時以警告佔位段落呈現，不會靜默消失，標記也不以純文字外漏。</li></ol>
+<div class="warn"><b>待驗證事項（誠實揭露）：</b>SEQ 欄位在 Microsoft Word 按 F9 後的實際重編號與圖目錄收錄，尚未由 Steve 在 Word 實測確認；目前證據來自欄位結構比對與 LibreOffice 渲染（其 STYLEREF 渲染與 Word 不同）。這是本測試版合併前的驗證門檻，請以一份匯出檔在 Word 全選 F9 驗證一次。</div>
+<figure><img class="mid" src="images/manual-1.8.0-dev-22-editor-export-message.png" alt="案例圖 5-5　匯出完成訊息提示更新目錄欄位（Ctrl+A 後 F9）。"><figcaption>案例圖 5-5　匯出完成訊息提示更新目錄欄位（Ctrl+A 後 F9）。</figcaption></figure><figure><img class="mid" src="images/manual-1.8.0-dev-23-editor-word-export-page.png" alt="案例圖 5-6　匯出 Word 渲染頁：平台插入的圖片、圖說與表格寫入母版位置（以 EMBA 論文範本母版實測渲染）。"><figcaption>案例圖 5-6　匯出 Word 渲染頁：平台插入的圖片、圖說與表格寫入母版位置（以 EMBA 論文範本母版實測渲染）。</figcaption></figure>
+<h2>5.5　論文檢查、匯入與封存</h2>
+<p>「論文檢查」頁新增圖表交叉檢查：未放置區塊、壞／重複標記、內文參照過期、編號衝突（含母版未登錄圖說占用）、登錄與區塊不一致、圖片遺失；只提醒附建議，不自動改內文或編號（見 11.5）。匯入含圖表的 Word 時，預覽偵測母版圖說並自動登錄占用編號；與平台區塊重複時警告需手動二選一，系統不自動合併。「取代章節、保留文獻」時，標題仍存在的平台圖表保留並重掛（成未放置，請回寫作頁重新插入），章節消失者刪除並列出數量。</p>
+<div class="warn"><b>圖片本體不入封存</b>（比照文獻 PDF）：封存只保存圖說、編號、表格內容與標記對應。同環境還原且圖片檔還在時自動重新掛回；跨環境搬移或圖片已刪時顯示「圖片遺失」佔位，匯出以圖說佔位並警告。搬移前請另外備份圖片原檔（見第 15 章）。</div>
+<figure><img class="mid" src="images/manual-1.8.0-dev-24-editor-check-warnings.png" alt="案例圖 5-7　論文檢查「圖表區塊交叉檢查」提醒清單。"><figcaption>案例圖 5-7　論文檢查「圖表區塊交叉檢查」提醒清單。</figcaption></figure><figure><img class="mid" src="images/manual-1.8.0-dev-25-editor-import-warning.png" alt="案例圖 5-8　Word 匯入預覽的圖表重複／編號警告。"><figcaption>案例圖 5-8　Word 匯入預覽的圖表重複／編號警告。</figcaption></figure><figure><img class="mid" src="images/manual-1.8.0-dev-26-editor-restore-missing-image.png" alt="案例圖 5-9　封存還原後圖片遺失的警告與佔位提示。"><figcaption>案例圖 5-9　封存還原後圖片遺失的警告與佔位提示。</figcaption></figure><h1>6　引用標記與本章參考文獻表</h1>
+<p>平台的引用方式是「標記」：寫作時在引用處插入標記，系統在產生文獻表與匯出 Word 時自動轉成正式引用格式。務必用標記引用，不要手打作者年份，否則文獻表彙整不到，原創性自我檢查也會把該段判為缺引用。</p>
+<h2>6.1　完整範例（Tornatzky &amp; Fleischer, 1990）</h2>
+<p>第一步：先建文獻。到「文獻」頁手動新增：作者填 Tornatzky, L. G., &amp; Fleischer, M.，年份 1990，標題 <i>The processes of technological innovation</i>，出處 Lexington Books，類型選「書籍」，按「新增文獻」。期刊論文有 DOI 時更簡單，見 7.1。</p>
+<p>第二步：在草稿插入引用。回寫作頁開啟章節，游標停在要引用的位置，在編輯器下方「搜尋文獻插入引用標記」輸入 Tornatzky，點該筆的「插入」。草稿會出現標記：本研究採用科技—組織—環境架構{Tornatzky &amp; Fleischer, 1990 #1}，分析中小企業導入考量。標記中的 #1 是文獻編號，系統自動帶入，不用自己打。</p>
+<p>第三步：儲存並產生文獻表。按「儲存草稿」後，在寫作頁下方「本章參考文獻表」選格式（APA／Chicago／MLA／數字編號），按「產生文獻表」，下方即列出本章引用到的文獻，可一鍵「複製」貼到 Word。APA 格式範例：</p>
+<p style="padding-left:6mm">Tornatzky, L. G., &amp; Fleischer, M. (1990). <i>The processes of technological innovation</i>. Lexington Books.</p>
+<div class="box"><b>注意</b>　按「產生文獻表」說草稿中尚無引用標記，通常是本章引用是匯入的純文字而非標記——用「純文字引用轉標記」轉換後再產生（見 6.6）。</div>
+<h2>6.2　引用搜尋：不只查作者（v1.4.10 更新）</h2>
+<p>編輯器下方搜尋框（提示文字「搜尋文獻插入引用標記（標題/作者/關鍵字/摘要）」）可輸入標題、作者、DOI、關鍵字、中文摘要、標籤或出處的任一關鍵字，最多顯示 8 筆。命中關鍵字、標籤、摘要或出處時，結果旁會標示「關鍵字命中」「標籤命中」「摘要命中」或「出處命中」，方便判斷為什麼找到這筆。點該筆「插入」即把引用標記插到游標位置。查不到時先到文獻頁新增或匯入，並補齊關鍵字與中文摘要，之後更容易搜到。</p>
+<h2>6.3　推薦引用（v1.4.10 新增）</h2>
+<ol><li>在寫作頁把游標停在要引用的段落中（或先選取一段文字）。</li>
+<li>按搜尋框旁的「推薦引用」。系統以游標所在段落（有選取文字時以選取內容）本機比對文獻庫的標題、關鍵字、中文摘要與標籤，不用 AI 金鑰、不占配額。</li>
+<li>下方列出最多 5 筆推薦，顯示命中詞；已在草稿引用過的會標「已引用」。確認內容真的支持你的論述後，點「插入」放入標記，再按「儲存草稿」。</li>
+<li>若顯示「游標所在段落與文獻庫無明顯命中」，可選取更完整的句子再按，或先到文獻頁補齊該筆文獻的關鍵字／中文摘要。</li></ol>
+<figure><img src="images/ch05-citation-search.jpg" alt="案例圖 6-1　寫作頁下方：搜尋文獻插入引用標記、「推薦引用」按鈕與本章參考文獻表都在編輯器下方。"><figcaption>案例圖 6-1　寫作頁下方：搜尋文獻插入引用標記、「推薦引用」按鈕與本章參考文獻表都在編輯器下方。</figcaption></figure>
+
+<div class="box"><b>注意</b>　推薦只是文字比對結果，不代表該文獻一定適合引用；插入前務必回到原文確認觀點與數據，不要只因命中詞就引用。</div>
+<h2>6.4　參考文獻排序規則（1.8.15-dev 更新）</h2>
+<p>預設 <b>APA 7 排序</b>：中文組在前（依作者姓氏筆畫，內建常見姓氏筆畫表、表外字以 Unicode 順序退路）、英文組在後（字母序，同作者年份舊到新）。文獻清單、本章文獻表、Word 匯出與文字／BibTeX／RIS 匯出排序一致；同一篇文獻內文引用多次，清單只列一次；<b>數字編號</b>格式維持內文出現先後。設定頁可切回舊排序（中文在前、組內年份新到舊），切換後各處一致套用。筆畫表外姓氏的順序請人工核對。</p>
+<h2>6.5　敘述式與括號式引用（1.8.15-dev 新增）</h2>
+<p>APA 7 內文引用有兩式，插入時可選：</p>
+<table><tr><th style="width:16%">形式</th><th>標記寫法</th><th>匯出呈現</th><th>用在</th></tr>
+<tr><td>敘述式</td><td><code>{作者（年份）#ID}</code></td><td>Tornatzky與Fleischer（1990）指出……；Medina-Santiago等人（2020）；Baker (2012)</td><td>作者是句子主詞時</td></tr>
+<tr><td>括號式</td><td><code>{作者, 年份 #ID}</code></td><td>……已有研究支持（DeLone &amp; McLean, 2003）。</td><td>句末補出處時</td></tr></table>
+<p>規則：中文三人以上敘述式用「等人」；英文兩位作者敘述式用 and、括號式用 &amp;；英文三人以上 et al.。兩位作者不可用 et al.／等人，論文檢查會抓（見 11.10）。舊草稿的括號式標記完全相容，不必改寫。</p>
+<figure><img class="mid" src="images/manual-1.8.16-dev-05-narrative-citation.png" alt="案例圖 6-2　搜尋文獻後可選「敘述式」或「括號式」插入；下方預覽 chip 顯示 Tornatzky與Fleischer（1990）與 Baker, 2012 兩式（1.8.15-dev 實擷，側欄尚無 1.8.16 新增的送審檢查／AI 評審兩頁）。"><figcaption>案例圖 6-2　搜尋文獻後可選「敘述式」或「括號式」插入；下方預覽 chip 顯示 Tornatzky與Fleischer（1990）與 Baker, 2012 兩式（1.8.15-dev 實擷，側欄尚無 1.8.16 新增的送審檢查／AI 評審兩頁）。</figcaption></figure>
+<h2>6.6　引用標記 chip 與純文字引用轉標記（1.8.14-dev 新增）</h2>
+<p><b>點標記查原文：</b>寫作頁下方「引用標記預覽」把標記渲染成可點的 chip，點擊跳選單：開啟文獻 PDF（有上傳才亮，另開分頁）／去 Gemini 查詢（複製查詢提示並另開分頁）／DOI 連結（有 DOI 才亮）／取消。編輯區維持純文字標記；<b>Word 匯出只印 APA 內文引用，不帶任何連結</b>。</p>
+<figure><img class="mid" src="images/manual-1.8.16-dev-02-citation-chip.png" alt="案例圖 6-3　引用標記預覽 chip（DeLone &amp; McLean, 2003），點擊可開啟 PDF／查 Gemini／DOI；匯出 Word 不帶連結（1.8.14-dev 實擷）。"><figcaption>案例圖 6-3　引用標記預覽 chip（DeLone &amp; McLean, 2003），點擊可開啟 PDF／查 Gemini／DOI；匯出 Word 不帶連結（1.8.14-dev 實擷）。</figcaption></figure>
+<p><b>純文字引用轉標記：</b>匯入 Word 的論文內文多半是寫死的「（DeLone &amp; McLean, 2003）」純文字，平台不認得對應文獻，產生文獻表會說「草稿中尚無引用標記」。寫作頁「純文字引用轉標記」工具掃描括號式與敘述式純文字引用、比對文獻庫：唯一命中預選、模糊的列出讓你手動選，預覽確認後才套用，套用前自動快照；轉換保留原式（敘述式轉敘述式標記）。轉完後文獻表自動收錄、chip 可點，Word 匯出外觀不變。</p>
+<div class="box"><b>畫面說明（截圖待補）：</b>「純文字引用轉標記」預覽清單（唯一命中預選、模糊手動選）。</div><h1>7　文獻管理</h1>
+<h2>7.1　建文獻的三種方式</h2>
+<ul><li><b>DOI 匯入（最推薦）：</b>文獻頁「文獻匯入」區貼上 DOI，按「查詢 Crossref」，系統向 Crossref 查回作者、年份、標題、出處等資料，確認無誤後匯入。最快也最準。</li>
+<li><b>BibTeX／RIS 貼上匯入：</b>從 EndNote、Zotero 或資料庫匯出的 BibTeX／RIS 內容貼上，按「貼上匯入」，系統自動解析並去重（同 DOI 或同標題年份不重複建）。</li>
+<li><b>手動新增：</b>填作者、年份、標題、出處、類型等欄位按「新增文獻」。書籍、中文文獻、無 DOI 的資料用這個方式。</li></ul>
+<p>匯入操作會自動寫入 AI 紀錄（文獻整理類），採納狀態待你確認（見第 9 章）。資料不完整的文獻會標示缺漏欄位，請自行補齊，系統不會捏造書目資料。文獻的標題、中文摘要、筆記與關鍵字同時是原創性自我檢查的比對來源（見 10.3），摘要與筆記寫得越完整，自查越能抓到與原文過於接近的句子。</p>
+<figure><img src="images/ch06-references.jpg" alt="案例圖 7-1　文獻頁：上方 DOI／BibTeX／RIS 匯入區，下方手動新增文獻表單。"><figcaption>案例圖 7-1　文獻頁：上方 DOI／BibTeX／RIS 匯入區，下方手動新增文獻表單。</figcaption></figure>
+
+<h2>7.2　文獻狀態、標籤與搜尋</h2>
+<ul><li><b>狀態：</b>文獻分「已引用」與「候選」——已寫進論文的設為已引用，還在評估的設為候選，列表上方可用狀態篩選。狀態也會影響原創性檢查「文獻庫未被引用」的嚴重度（見 10.3），也決定匯出 Word 的參考文獻清單：匯入 Word 的參考文獻預設為「已引用」、匯出全部保留，不想列入的改為「候選」或刪除，匯出才排除（見 12.2）。</li>
+<li><b>標籤：</b>可依章節、理論面向等自訂標籤；勾選多筆可「套用標籤」批次處理，也可批次改狀態。</li>
+<li><b>搜尋：</b>關鍵字搜尋作者、標題、關鍵字與中文摘要；寫作頁插入引用時可查標題／作者／DOI／關鍵字／中文摘要／標籤／出處，並標示命中欄位（見 6.2）。關鍵字與中文摘要補得越完整，搜尋與推薦引用越準。</li></ul>
+<h2>7.3　文獻 PDF 上傳與開啟原文（v1.4.4 更新）</h2>
+<p>每筆文獻可上傳 PDF 原文，或貼上 Google Drive 分享連結；列表點「開啟原文」即可檢視。v1.4.1 起，上傳的 PDF 改存雲端儲存（Supabase Storage private bucket），不再放在雲端主機的暫存空間：平台重新部署、主機重啟都不會遺失，檔案也只能透過平台登入後存取，不會被公開連結直接下載。v1.4.2–v1.4.4 另修復了上傳失敗、「開啟原文」被瀏覽器彈出視窗阻擋，以及中文檔名 PDF 下載錯誤等問題。</p>
+<p><b>上傳 PDF：</b></p>
+<ol><li>在文獻列表找到該筆文獻，點上傳 PDF 的按鈕，選擇電腦裡的 PDF 檔（系統會驗證格式與大小上限，不合規定會顯示錯誤訊息）。</li>
+<li>上傳完成後，該筆文獻即顯示已附 PDF；檔名可以是中文，不需要先改成英文。</li>
+<li>要換新版原文時，對同一筆文獻重新上傳即可覆蓋，不必刪除文獻重建。</li></ol>
+<p><b>開啟原文：</b>點列表的「開啟原文」，PDF 會在新分頁開啟檢視，也可從該分頁下載；中文檔名的 PDF 現在可正常開啟與下載，檔名會正確顯示。若原文是放在自己的 Google Drive，則貼上分享連結，點「開啟原文」會開啟該連結。兩種方式擇一即可，也可以都留，互為備份。</p>
+<div class="warn"><b>重要提醒：舊 PDF 需重新上傳一次。</b>切換到雲端儲存之前（v1.4.1 以前）上傳的雲端舊 PDF，檔案本身已不在新儲存空間，點「開啟原文」會顯示找不到（404）。這不是你的文獻紀錄壞掉——作者、標題、摘要、標籤、引用標記都不受影響。處理方式：對該筆文獻重新上傳一次 PDF 即可，之後開啟與下載都正常。只有舊檔需要這樣做，v1.4.1 之後上傳的 PDF 不受影響。</div>
+<p>雖然 PDF 現在存雲端儲存、不再因重新部署遺失，重要原文仍建議同時保留一份在自己的電腦或 Google Drive，作為個人備份。</p>
+<h2>7.4　批次配對 PDF 與網路來源（v1.6.2 新增，v1.6.3 掃描容錯，v1.6.4 Drive 來源，v1.6.5 內容配對）</h2>
+<p>文獻 PDF 都放在自己電腦的資料夾（例如 <i>D:\TKU\My Paper\_MyReading</i> 及子目錄）時，不必一筆一筆上傳：</p>
+<ol><li>文獻頁「批次配對 PDF」區按「選資料夾掃描配對」，選存放 PDF 的資料夾。平台遞迴掃描子目錄所有 PDF，依作者（中英文姓）、年份、標題關鍵字與 DOI 與文獻清單配對，並讀取每個 PDF 前 2 頁文字做「內容配對」（DOI 命中最可信；只在你的瀏覽器讀取、不外傳；加密、掃描圖或超過 25 MB 的檔案讀不到內容時只用檔名並標示），給信心分數與配對理由（標示檔名／內容 DOI／內容標題來源）。建議用 Chrome／Edge；瀏覽器每次都要重新選資料夾，不會記住授權。不支援資料夾選擇器的瀏覽器會改用備援選法。</li>
+<li>預覽表逐筆確認：配對檔案可改選其他候選或取消勾選；「多個候選接近」表示有兩個以上檔案分數接近，請人工確認；同一檔案配給多筆文獻會標「與其他文獻衝突」，改選或取消後才能上傳；已有原文（上傳過或 Drive 連結）的文獻預設不勾，勾選才覆蓋。</li>
+<li>按「批次上傳」，逐筆顯示進度與成功／失敗；單筆失敗（例如檔案不是真的 PDF）不中斷整批，失敗原因會寫在該列。</li></ol>
+<p><b>跳過無法讀取項目（v1.6.3）：</b>掃描時若遇到捷徑指向不存在的位置、雲端檔案尚未下載到本機（佔位檔）、沒有權限的子目錄，或掃描中被移動／刪除的檔案，平台會跳過該項目並繼續掃描其餘檔案，不再整批中止。掃描完成後預覽區上方會顯示「跳過 N 個無法讀取項目」，點開可看相對路徑與原因清單。若其中有需要的文獻 PDF，請先在檔案總管確認該檔可開啟（雲端檔案先下載到本機、修復捷徑），再重新選資料夾掃描；或在該筆文獻用「上傳 PDF」單獨上傳。只有所選資料夾本身無法讀取時才會整體失敗並顯示中文說明，可改選其子資料夾分批掃描。</p>
+<figure><img src="images/ch06-batch-pdf.jpg" alt="案例圖 7-2　批次配對預覽：配對檔案相對路徑、信心分數與理由、未配到文獻的網路來源填寫入口、來源完整度三類清單。"><figcaption>案例圖 7-2　批次配對預覽：配對檔案相對路徑、信心分數與理由、未配到文獻的網路來源填寫入口、來源完整度三類清單。</figcaption></figure>
+<p><b>同一檔案配多筆（v1.6.5）：</b>例如同一作者的兩篇文獻都配到同一個 PDF 時，平台自動保留分數最高的一筆勾選，其餘改配次佳檔案或取消勾選，並在該列標示說明，不會擋住整批上傳。你仍可手動改選，改選後衝突會即時重算（你剛改的那筆優先）。</p>
+<p><b>網路來源：</b>搜尋不到 PDF、或文獻來源本來就是網路時，每筆文獻可記錄「網路來源」URL 與來源說明（DOI 連結、出版社頁、開放取用 PDF 連結、網頁等）。有 DOI 的文獻會自動帶 <i>https://doi.org/&lt;DOI&gt;</i>（既有文獻升級時自動補齊），也可手動改成出版社頁或開放取用連結。批次配對預覽中未配到 PDF 的文獻會直接出現填寫入口；沒有 DOI 的另附 Google Scholar／Crossref 標題查詢連結，找到來源後貼回即可——平台不會自動抓取不明網站 PDF，也不會繞付費牆。預覽表下方列出「已上傳 PDF／已記網路來源／兩者皆無」三類清單，方便補齊缺口。文獻清單每筆顯示來源狀態（PDF／網路來源／無來源），網路來源可點開；匯出 BibTeX／RIS／APA 會帶 url 欄位，匯入 BibTeX 的 url、RIS 的 UR 也會自動帶入。</p>
+<p><b>從 Google Drive 配對（v1.6.4）：</b>文獻 PDF 放在 Google Drive（例如 <i>_MyReading</i> 資料夾及子目錄）時，不必先下載到電腦：</p>
+<ol><li>文獻頁「批次配對 PDF」區，貼上 Drive 資料夾連結（在 Drive 對資料夾按右鍵「複製連結」），或輸入資料夾名稱後按「瀏覽 Drive 資料夾」點選。</li>
+<li>按「從 Google Drive 配對」，瀏覽器跳出 Google 授權視窗，選你的 Google 帳號並同意唯讀權限（drive.readonly）。授權 token 只留在你的瀏覽器記憶體，不會送到平台伺服器；平台只能讀取、不能修改或刪除你的 Drive 檔案。</li>
+<li>平台遞迴掃描子目錄所有 PDF，用與本地資料夾相同的配對演算法與預覽表（含衝突標示與跳過清單）。</li>
+<li>配到後二選一：「記錄 Drive 連結為網路來源」（預設，不複製檔案，該筆文獻網路來源記為 Drive 連結、說明標 Google Drive 與相對路徑）或「下載後上傳到平台」（把 PDF 下載後存進平台，之後不依賴 Drive）。確認預覽後按「批次上傳」執行；未配到的文獻照舊可填網路來源。</li></ol>
+<figure><img src="images/ch06-drive-match.jpg" alt="案例圖 7-3　批次配對 PDF 區：本地資料夾掃描、Google Drive 資料夾連結輸入與瀏覽、Drive 配到後記錄連結或下載上傳二選一。"><figcaption>案例圖 7-3　批次配對 PDF 區：本地資料夾掃描、Google Drive 連結輸入／瀏覽、記錄連結（預設）或下載上傳。</figcaption></figure>
+<p><b>管理者設定（啟用 Drive 配對，一次性）：</b>Drive 配對需要 Google OAuth 用戶端 ID，未設定時文獻頁會顯示提示、按鈕停用，本地配對不受影響。設定步驟：</p>
+<ol><li>開 Google Cloud Console（console.cloud.google.com），選專案 <i>emba-thesis</i>。</li>
+<li>左側「API 和服務」→「已啟用的 API 和服務」→「啟用 API 和服務」，搜尋並啟用 <i>Google Drive API</i>。</li>
+<li>「API 和服務」→「OAuth 同意畫面」：使用者類型選「外部」，填應用程式名稱（如 EMBA 論文寫作平台）與支援電子郵件；範圍加入 <i>.../auth/drive.readonly</i>；測試使用者加入你自己的 Google 帳號（未發布前只有測試使用者能授權）。</li>
+<li>「API 和服務」→「憑證」→「建立憑證」→「OAuth 用戶端 ID」：應用程式類型選「網頁應用程式」，授權的 JavaScript 來源新增 <i>https://thesis.stevewang1122.com</i>（本機測試可再加 <i>http://localhost:5173</i>），不需填重新導向 URI。建立後複製用戶端 ID（形如 <i>xxxx.apps.googleusercontent.com</i>，這是公開識別碼、不是密鑰）。</li>
+<li>把用戶端 ID 設到 Cloud Run 環境變數（Cloud Shell 執行，佔位符換成你的 ID）：<code>gcloud run services update emba-thesis-api --region asia-east1 --update-env-vars GOOGLE_CLIENT_ID=&lt;你的用戶端ID&gt;</code>。之後 <code>bash deploy.sh</code> 部署會保留既有環境變數，不會被覆蓋。</li>
+<li>重新整理平台文獻頁，Drive 按鈕應可點按；按「從 Google Drive 配對」完成授權即可使用。若授權視窗出現「此應用程式未經驗證」，在同意畫面測試使用者名單內的帳號可點「進階」→「前往（不安全）」繼續；要開放同學使用，需在同意畫面把發布狀態改為「正式版」。</li></ol>
+<h2>7.5　文獻匯出</h2>
+<p>文獻頁可匯出 BibTeX、RIS 或 APA 文字，方便與 EndNote、Zotero 等工具交換，或直接貼進其他文件。匯出含網路來源 url（BibTeX 的 url、RIS 的 UR、APA 文字附連結）。</p>
+<h2>7.6　文獻包（含 PDF 本體）匯出／匯入（1.8.1-dev 新增）</h2>
+<p>封存／快照／備份 JSON 只存書目資料，<b>不含文獻 PDF 本體</b>；要把整個文獻庫連原文搬到新論文或新環境（雲端↔Docker、換電腦），用文獻頁「文獻包（含 PDF）」：匯出是一個 ZIP（<code>references.json</code> 書目＋<code>pdfs/</code> 原文，遺失的列 missing 不中斷）；匯入時以 DOI（無 DOI 則標題＋年份）去重合併：已有 PDF 不覆蓋、缺 PDF 自動補掛、新文獻直接建立，最後回報建立／補掛／跳過／缺檔計數與明細。上限：單檔 PDF 50 MB、整包 500 MB。</p>
+<figure><img class="mid" src="images/manual-1.8.16-dev-03-bundle.png" alt="案例圖 7-4　文獻頁「文獻包（含 PDF）：搬移到新論文／新環境」區塊（1.8.14-dev 實擷，功能自 1.8.1-dev 起未變更）。"><figcaption>案例圖 7-4　文獻頁「文獻包（含 PDF）：搬移到新論文／新環境」區塊（1.8.14-dev 實擷，功能自 1.8.1-dev 起未變更）。</figcaption></figure>
+<h2>7.7　文獻類型 ref_type 八種（1.8.15-dev 新增）</h2>
+<p>文獻不再一種模板套全部：新增／編輯文獻時先選<b>文獻類型</b>，表單欄位與 APA 7 組裝依類型切換：</p>
+<table><tr><th style="width:18%">類型</th><th>特有欄位</th><th>APA 7 呈現重點</th></tr>
+<tr><td>期刊論文</td><td>期刊名、卷、期、頁碼／文章編號</td><td>期刊名＋卷號斜體</td></tr>
+<tr><td>書籍</td><td>版次、出版社</td><td>書名斜體、版次括號</td></tr>
+<tr><td>書籍章節</td><td>書名、編者、卷、頁碼、出版社</td><td>編者 (Eds.)、Vol.、pp.、出版社、DOI</td></tr>
+<tr><td>學位論文</td><td>學校、學位</td><td>［碩士論文，校名］</td></tr>
+<tr><td>研究報告／白皮書</td><td>發布單位</td><td>單位＋報告名</td></tr>
+<tr><td>法規</td><td>法規來源</td><td>依來源形狀組裝</td></tr>
+<tr><td>標準</td><td>標準組織標籤</td><td>如 [OASIS Standard]</td></tr>
+<tr><td>網頁／未出版文件</td><td>URL／文件性質</td><td>網址或未出版註記</td></tr></table>
+<p>Word 匯入會盡力自動判型（章節 In／Eds.、碩士論文、法規、白皮書、標準、未出版），判不出的預設期刊並標「類型待確認」，請到文獻頁逐筆確認。Word 匯出期刊名＋卷號、書名為<b>真斜體</b>，文獻表懸掛縮排，母版與無母版路徑一致。</p>
+<figure><img class="mid" src="images/manual-1.8.16-dev-06-ref-type-form.png" alt="案例圖 7-5　新增文獻選「書籍章節」後的表單：書名、卷、編者、版次、出版社等欄位依類型出現（1.8.15-dev 實擷）。"><figcaption>案例圖 7-5　新增文獻選「書籍章節」後的表單：書名、卷、編者、版次、出版社等欄位依類型出現（1.8.15-dev 實擷）。</figcaption></figure>
+<h2>7.8　APA 檢查與 DOI 重抓（1.8.14–1.8.15-dev）</h2>
+<p>文獻頁「APA 檢查」逐筆檢查書目欄位，依文獻類型查必填：作者欄含 et al.／「&amp; et al」（文獻表須列全部作者）、標題疑似年份誤植（如標題只剩「(2025)」）、年份與 DOI 形狀、期刊缺卷／期／頁碼、章節缺編者／頁碼／出版社等；error 與 warning 分級，問題列在該筆文獻下方。檢查只指出問題，<b>不自動改資料</b>。</p>
+<p>有 DOI 的文獻可按「DOI 重抓」：向 Crossref 抓回欄位、逐欄顯示新舊 diff，你勾選要覆寫的欄位、確認後才寫入。匯入解析切壞的文獻（如標題變「(2025)」）用這招最快修好；Crossref 本身資料有誤時仍需人工修正。</p>
+<figure><img class="mid" src="images/manual-1.8.16-dev-04-apa-check.png" alt="案例圖 7-6　APA 檢查抓出一筆 6 個問題（et al.、&amp; et al、標題疑似年份、缺卷期頁碼），下方「DOI 重抓」可向 Crossref 重抓欄位（1.8.14-dev 實擷）。"><figcaption>案例圖 7-6　APA 檢查抓出一筆 6 個問題（et al.、&amp; et al、標題疑似年份、缺卷期頁碼），下方「DOI 重抓」可向 Crossref 重抓欄位（1.8.14-dev 實擷）。</figcaption></figure>
+<h2>7.9　文獻多附件（1.8.14-dev 新增）</h2>
+<p>一筆文獻除了主 PDF（原文），還可掛多個<b>附件</b>：譯稿、補充資料、筆記等，附件標類型（原文／譯稿／補充／筆記），支援 PDF／DOCX／TXT／MD／PNG／JPG，可上傳、開啟、刪除。附件隨文獻包、封存／還原與回收桶一併處理；管理員儲存空間掃描會保護附件檔不被誤刪（見 17.5）。</p>
+<div class="box"><b>畫面說明（截圖待補）：</b>文獻附件清單（類型標籤、上傳／開啟／刪除）。</div><h1>8　AI 輔助與自備金鑰設定</h1>
+<p>平台不提供 AI 金鑰，每位同學用自己的，費用各自負擔。第一次使用 AI 輔助前，先完成金鑰設定（約 3 分鐘）。</p>
+<h2>8.1　申請免費 Gemini 金鑰</h2>
+<ol><li>開啟 https://aistudio.google.com/apikey，用自己的 Google 帳號登入。</li>
+<li>按 Create API key，名稱與專案用預設（Default Gemini Project）即可，按 Create key。</li>
+<li>複製產生的金鑰。金鑰不要傳給任何人，也不要貼進聊天或文件。</li></ol>
+<h2>8.2　在平台設定金鑰</h2>
+<ol><li>平台左側邊欄點「設定」。</li>
+<li>Base URL 填：<code>https://generativelanguage.googleapis.com/v1beta/openai/</code></li>
+<li>模型填：<code>gemini-3.5-flash-lite</code>（注意：gemini-2.5-flash 已不開放新用戶，會回 404 錯誤）。</li>
+<li>API Key 貼上剛複製的金鑰，按「儲存設定」，再按「測試連線」，顯示成功即可使用。</li></ol>
+<figure><img src="images/ch07-settings-ai-key.jpg" alt="案例圖 8-1　設定頁 AI 輔助設定：填 Base URL、模型名稱與 API Key，儲存後按「測試連線」確認。"><figcaption>案例圖 8-1　設定頁 AI 輔助設定：填 Base URL、模型名稱與 API Key，儲存後按「測試連線」確認。</figcaption></figure>
+
+<p>金鑰加密存在資料庫，介面只顯示末四碼；換金鑰回設定頁改即可，不用重新部署，也可用「清除金鑰」移除。其他 OpenAI 相容服務也可使用：Base URL 填該服務端點（例如 OpenAI 為 https://api.openai.com/v1），模型填對應名稱。本地 Ollama 亦可（Base URL 指向自己的 Ollama 服務）。</p>
+<div class="box"><b>注意</b>　Claude.ai／ChatGPT 的付費訂閱不是 API 金鑰，不能直接填入。要用該公司的 API，需另到其開發者平台開帳號儲值取得金鑰；且 Anthropic API 格式與 OpenAI 不同，目前平台以 OpenAI 相容格式為準。</div>
+<h2>8.3　使用 AI 輔助</h2>
+<ol><li>寫作頁選一個章節，在草稿中選取一段文字，或把文字貼到 AI 面板輸入框。</li>
+<li>選模式：潤飾（改寫得更學術通順、不改原意）、審閱（指出論證弱點、邏輯跳躍、缺引用處）、續寫大綱（依現有內容建議下一段結構）。</li>
+<li>按送出，建議顯示在面板下方。結果只是建議，不會自動寫入草稿，由你看過、查證後決定是否採用並自行改寫。</li></ol>
+<p>每人每日 AI 使用有配額上限（管理員可調整），總覽頁可看今日用量。未設定金鑰時 AI 面板會顯示引導訊息，先到設定頁完成 8.2。原創性自我檢查（第 10 章）不使用 AI 金鑰、不占配額，未設定金鑰也能執行。</p>
+
+<h2>8.4　修改帳戶密碼（v1.6.8 新增）</h2>
+<p>登入後到「設定」頁最上方「修改帳戶密碼」：輸入目前密碼、新密碼（至少 8 個字元，不可與目前密碼相同）並再次輸入確認，按「修改密碼」即完成，下次登入請用新密碼。忘記密碼無法自行修改時，請聯絡管理員重設臨時密碼，登入後系統會要求立即改成自己的密碼。</p>
+<div class="box"><b>畫面說明（截圖待補）：</b>設定頁由上而下為「修改帳戶密碼」卡片（目前密碼／新密碼／再次輸入新密碼三欄與「修改密碼」按鈕），其下才是原有的 AI 輔助金鑰設定。</div>
+<h2>8.5　自訂提示詞、一般詢問與幻覺防護（1.8.1-dev 新增）</h2>
+<p><b>自訂提示詞：</b>設定頁可編輯「自訂提示詞補充」，附加在固定學術誠信 system prompt 之後、<b>不可覆寫</b>誠信底線；潤飾／審閱／大綱／一般詢問四種模式指令可各自覆寫、可還原預設；temperature 滑桿（預設 0.3，範圍 0–1）。「套用資管 EMBA 防禦性範本」一鍵填入去武斷化、資管視角、去識別化與三區塊輸出（微調潤飾版／章節銜接版／口試防禦檢核），題目與研究架構由基本資料自動帶入。呼叫時自動附論文題目、研究架構與目前章節脈絡。</p>
+<p><b>一般詢問模式：</b>寫作頁 AI 輔助新增「一般詢問」，自由提問、可選附上段落；同樣用你自備金鑰（BYOK）、計每日配額、寫入 AI 紀錄（見第 9 章）。AI 回答僅為建議，不自動寫入草稿。</p>
+<div class="warn"><b>幻覺防護的邊界：</b>AI 回答中的 DOI 與（作者，年份）引用會比對你的文獻庫，不在庫的 DOI 再查 Crossref（上限 5 次），未查證者顯示 ⚠️ 警示徽章；百分比、年份、樣本數、p 值等數字高亮並列清單提醒核對。查證僅確認「引用存在」，<b>不保證 AI 敘述正確</b>；講不出出處的句子不要寫進論文，事實與文獻一律回原文核對。</div>
+<div class="box"><b>畫面說明（截圖待補）：</b>設定頁自訂提示詞／模式指令／temperature 與寫作頁一般詢問、⚠️ 未查證徽章。</div><h1>9　AI 紀錄與使用揭露</h1>
+<p>平台內的每次 AI 使用（潤飾、審閱、續寫大綱、文獻匯入整理）都會自動寫入「AI 紀錄」，包含日期、模式、章節範圍與字數，採納狀態預設為「待確認」。v1.3.0 起，每次原創性自我檢查也會自動寫入一筆「原創性自我檢查」紀錄，同樣待你確認（見 10.5）。</p>
+<figure><img src="images/ch08-ai-log.jpg" alt="案例圖 9-1　AI 紀錄頁：上方手動補登，下方紀錄列表逐筆確認採納狀態，可產生揭露聲明與下載 Markdown。"><figcaption>案例圖 9-1　AI 紀錄頁：上方手動補登，下方紀錄列表逐筆確認採納狀態，可產生揭露聲明與下載 Markdown。</figcaption></figure>
+
+<h2>9.1　確認採納狀態</h2>
+<p>到「AI 紀錄」頁逐筆確認：實際採用了就標「已採納」並確認內容已親自查證或改寫；沒採用標「未採納」。統計卡顯示總紀錄、待確認數、已查證數、最近相似度與 AI 比例。</p>
+<h2>9.2　手動補登</h2>
+<p>平台外的 AI 使用、Turnitin 相似度與 AI 比例檢查結果，可用「手動記錄」補登（類別、日期、數值、備註），讓紀錄完整，之後向指導教授說明時有據可查。學校正式比對的結果請務必補登——原創性自我檢查的數字不能代替正式結果填報。</p>
+<h2>9.3　產生揭露聲明</h2>
+<p>AI 紀錄頁可「產生揭露聲明草稿」，依紀錄自動組裝 AI 使用揭露文字（工具、範圍、查證方式），寫論文的 AI 使用聲明時可直接引用再依系上格式調整；也可「下載 Markdown」保存完整紀錄。揭露內容必須據實，範圍以實際使用為準。</p>
+<h2>9.4　外部 AI 問答 PDF 匯入（1.8.12–1.8.13-dev）</h2>
+<p>在 ChatGPT／Gemini／Claude 問過的內容可整包匯入 AI 紀錄：AI 紀錄頁「匯入外部 AI 問答 PDF」上傳匯出 PDF，系統擷取文字後切分：有問答標記（You／Gemini 等）的逐字稿依問答輪次切；整理成章節定稿、沒有問答標記的文件依標題逐節切（每節一筆，含章節範圍與日期）。預覽可編輯工具、日期、章節、摘要並逐筆勾選，確認後建立「待確認採納」紀錄。掃描圖片版（無文字層）、非 PDF、加密 PDF 會回明確中文錯誤。建議請 AI 工具在每個問題加時間戳記，切分與日期更準。</p>
+<div class="box"><b>畫面說明（截圖待補）：</b>外部 AI PDF 匯入預覽（切分筆數、逐筆勾選與編輯）。</div>
+<h2>9.5　點擊看原文、採納自動比對與已查證（1.8.16-dev 新增）</h2>
+<p>AI 紀錄每條都可<b>點擊彈出當時查詢內容與 AI 回覆原文</b>（平台內 AI 輔助、AI 評審產生、外部 PDF 匯入皆保存全文；清單摘要為問／答各節錄，可分辨是哪一條）。</p>
+<p><b>採納自動比對：</b>導入後系統自動比對 AI 回覆與目前草稿的相似度（字元片段重疊比例）：<b>低於 25% 視為未採納、25% 以上視為已採納</b>，百分比顯示在清單與彈出視窗，可按「重新比對草稿」。自動判定只作用於待確認紀錄；改寫幅度大時相似度會低估，你可手動修正採納狀態。</p>
+<p><b>已查證 checkbox：</b>由作者自行勾選，表示你已親自印證該條 AI 應答的有效性（回原文、查出處），與採納狀態分開計算。平台不做自動網路查證。</p>
+<figure><img class="mid" src="images/manual-1.8.16-dev-10-ai-log-detail.png" alt="案例圖 9-2　AI 紀錄點擊彈出：當時查詢內容、AI 回覆原文、與草稿相似度 55.3%（門檻 25%）、採納狀態與已查證勾選（1.8.16-dev 實擷，示範帳號）。"><figcaption>案例圖 9-2　AI 紀錄點擊彈出：當時查詢內容、AI 回覆原文、與草稿相似度 55.3%（門檻 25%）、採納狀態與已查證勾選（1.8.16-dev 實擷，示範帳號）。</figcaption></figure><h1>10　原創性自我檢查</h1>
+<p>原創性自我檢查是送學校正式比對之前，先在平台內自己抓問題的自查工具。它比對你的草稿與你自己的文獻庫，檢查三件事：草稿句子是否與文獻庫文字過於接近、引用是否完整、章節之間是否有重複段落。先把能在自己手上修掉的問題修掉，再送正式比對，來回次數更少，也更清楚自己的引用是否站得住腳。</p>
+<figure><img src="images/ch09-originality.jpg" alt="案例圖 10-1　原創性檢查頁：先讀限制聲明，再按執行；下方歷史報告可回看每次檢查結果。"><figcaption>案例圖 10-1　原創性檢查頁：先讀限制聲明，再按執行；下方歷史報告可回看每次檢查結果。</figcaption></figure>
+
+<h2>10.1　定位與限制（請先讀完再使用）</h2>
+<div class="warn"><b></b>本檢查僅比對你自己的草稿與自己文獻庫的標題／摘要／筆記／關鍵字，沒有 Turnitin 的論文、期刊與網路資料庫，結果<b>不等同 Turnitin 相似度或 AI 比例，不能取代學校正式比對</b>；未被標記不代表沒有問題。</div>
+<ul><li>它查得到的：與你文獻庫裡已建檔文獻的文字重疊、引用標記的完整性、自己章節之間的重複段落。</li>
+<li>它查不到的：沒有建進文獻庫的來源、他人的論文與網路文章、翻譯或改寫後的相似、AI 生成比例——這些只有學校正式系統（Turnitin 等）才比對得到。</li>
+<li>數字怎麼看：報告的「重疊 %」是草稿句子與某筆文獻文字的接近程度，不是整篇相似度，不要拿來對外宣稱「相似度只有 X%」。</li>
+<li>正確用法：把它當成送件前的自我體檢——逐項修正、重跑確認問題減少，最後仍依學校規定送正式比對，並把正式結果補登到 AI 紀錄（見 9.2）。</li></ul>
+<h2>10.2　執行步驟</h2>
+<ol><li>先確認草稿都已按「儲存草稿」（檢查只讀已儲存的內容），文獻庫的摘要／筆記盡量補齊——比對來源越完整，抓得越準。</li>
+<li>點左側邊欄「原創性檢查」，閱讀頁面上方的限制聲明後，按「執行原創性自我檢查」。檢查在平台內完成，不需 AI 金鑰、不占每日配額。</li>
+<li>看統計卡：問題總數、高／中／低嚴重度各幾項，以及檢查範圍（章節數、總字數、文獻筆數）。先確認檢查範圍涵蓋你要查的全部章節。</li>
+<li>在問題列表用嚴重度下拉選單篩選（全部／高／中／低），建議先處理「高」，再處理「中」，最後檢視「低」。</li>
+<li>逐項回到寫作頁或文獻頁修正（處理方式見 10.4），修正後記得儲存草稿。</li>
+<li>重跑檢查，確認問題數下降、沒有新增問題；需要時與歷史報告對照（見 10.5）。</li></ol>
+<div class="box"><b>建議節奏</b>　每完成一章跑一次，邊寫邊修；全篇定稿、送正式比對前再完整跑一次。若篩選後顯示「此篩選下沒有問題」，只代表本次自查範圍內未抓到問題，不代表通過 Turnitin。</div>
+<h2>10.3　檢查項目與門檻</h2>
+<p>檢查共五類問題，分屬三個面向。嚴重度（高／中／低）由系統依下表規則判定，目的是幫你排修正順序，不是學術處分等級。</p>
+<table><tr><th style="width:22%">面向／問題類型</th><th style="width:42%">比對方式與門檻</th><th>嚴重度判定</th></tr>
+<tr><td>(a) 與文獻庫文字重疊</td><td>草稿逐句與自己文獻庫每筆文獻的標題／摘要／筆記／關鍵字比對，重疊達 40% 以上即標記，並顯示最接近的那筆文獻與重疊 %。</td><td>重疊 ≥65% 且同段落無引用標記＝高；重疊 ≥65% 或同段無引用標記＝中；重疊 40–65% 且同段已有引用標記＝低。</td></tr>
+<tr><td>(b1) 引用標記指向不存在文獻</td><td>草稿中的引用標記（如 {作者, 年份 #編號}）指向文獻庫中不存在的編號，常見於文獻被刪除、封存還原或手打標記打錯編號。</td><td>一律高：文獻表彙整不到、匯出 Word 也會出錯，必須修正。</td></tr>
+<tr><td>(b2) 文獻庫未被引用</td><td>文獻庫中的文獻在全部草稿中從未被任何引用標記引用。</td><td>狀態為「已引用」（cited）卻沒被引用＝中（狀態與實際不一致）；狀態為「候選」（candidate）＝低（尚在評估，屬正常）。</td></tr>
+<tr><td>(b3) 疑似直接引述缺引用</td><td>草稿中出現 15 字以上的長引號段落（「」『』“” 或英文引號），但同段落未見引用標記，疑似直接引述他人文字卻未標出處。</td><td>中：若確為引述須補引用與頁碼；若是自己的論述，移除引號即可。</td></tr>
+<tr><td>(c) 章節間重複段落</td><td>全篇段落兩兩比對，兩段文字重疊達 85% 以上即標記為重複段落（過短段落不列入比對）。</td><td>重疊 ≥97%（幾乎整段複製）＝高；85–97%＝中。</td></tr></table>
+<p>提醒：重疊比對的對象只有你文獻庫裡的文字。若文獻只建了標題、沒有摘要與筆記，該筆文獻能比對的範圍就很小，草稿即使貼近原文也可能抓不到——這正是「未被標記不代表沒有問題」的原因之一。</p>
+<h2>10.4　報告判讀與修正</h2>
+<p>問題列表依嚴重度由高到低排序，每一項包含：嚴重度標籤、問題類型、所在章節與段落號（文獻庫類問題顯示「文獻庫」）、問題文字節錄、重疊 %（重疊與重複段落類才有）、問題說明與修正建議。依章節與段落號回寫作頁定位，逐項處理：</p>
+<table><tr><th style="width:10%">嚴重度</th><th style="width:36%">代表意義</th><th>建議處理</th></tr>
+<tr><td>高</td><td>幾乎確定要改：與文獻高度重疊又無引用、引用標記斷鏈、或整段重複。</td><td>優先處理。重疊句：用自己的話改寫論述並補引用標記；確需逐字引述時加引號、引用標記與頁碼。斷鏈標記：改指向正確文獻或重新插入。重複段落：保留一處，其餘刪除或改寫為銜接文字。</td></tr>
+<tr><td>中</td><td>很可能要改：重疊偏高、缺引用、長引號無出處、已引用文獻未被引用、段落大幅重複。</td><td>逐項確認。補上引用標記或改寫；長引號補出處與頁碼或移除引號；未被引用的「已引用」文獻，確認是漏插標記（補插）還是狀態標錯（改回候選）。</td></tr>
+<tr><td>低</td><td>提醒性質：已有引用但文字仍偏接近原文，或候選文獻尚未引用。</td><td>檢視即可。已有引用但重疊 40–65% 者，建議再改寫得更像自己的論述，避免正式比對時被標記；候選文獻未引用屬正常，確定不用時可刪除或保留。</td></tr></table>
+<ul><li>改寫的原則：不是換同義詞，而是理解原文後用自己的論述順序與句型重寫，並在句末加引用標記。只改幾個字，重疊 % 不會明顯下降，正式比對也一樣會被抓到。</li>
+<li>補引用的原則：用寫作頁的「搜尋文獻插入引用標記」插入，不要手打作者年份或自己編標記編號，以免產生新的斷鏈問題（見第 6 章）。</li>
+<li>修正後務必重跑：儲存草稿後回到原創性檢查頁再執行一次，確認該項消失、總數下降；重跑會產生一份新的歷史報告，方便對照進步幅度。</li></ul>
+<h2>10.5　歷史報告與 AI 紀錄</h2>
+<ul><li><b>歷史報告：</b>每次檢查自動存檔，頁面下方「歷史報告」列出報告編號、時間與問題統計（總數及高／中／低分布）。點「報告 #編號」可重新開啟任一份舊報告檢視。</li>
+<li><b>刪除報告：</b>歷史報告可逐份刪除，刪除前會跳出確認。刪除報告不會一併刪除 AI 紀錄，紀錄仍保留在 AI 紀錄頁。</li>
+<li><b>自動寫入 AI 紀錄：</b>每次檢查自動在 AI 紀錄新增一筆「原創性自我檢查」，採納狀態為「待確認」。請到「AI 紀錄」頁確認該筆紀錄（見 9.1），讓揭露聲明與使用紀錄保持完整；這也是向指導教授說明你做過自查的依據。</li>
+<li><b>與正式比對的關係：</b>自查報告存檔與 AI 紀錄都只是你自己的工作紀錄，不能取代學校正式比對結果。正式結果出來後，仍請用手動記錄補登 Turnitin 相似度與 AI 比例（見 9.2）。</li></ul><h1>11　論文檢查</h1>
+<p>「論文檢查」頁把送審與口試前常見的缺口整理成四項自查：論證一致性、圖表管理、引用品質、章節字數與結構配比。全部在本機比對你的已儲存草稿與文獻庫完成，不用 AI 金鑰、不占每日配額。檢查結果供修正參考，<b>不等同 Turnitin 相似度或 AI 比例，也不能取代指導教授與學校的正式審查</b>。</p>
+<div class="box"><b>檢驗前準備</b>　先確認各章草稿都已按「儲存草稿」，文獻的年份、關鍵字、中文摘要盡量補齊；有匯入 Word 母版者，圖表對照會更完整。點左側邊欄「論文檢查」進入本頁，由上而下依序操作四個區塊即可。</div>
+<h2>11.1　論證一致性：研究問題對照表</h2>
+<ol><li>按「從緒論解析研究問題」，系統從緒論章節自動帶入研究問題（優先認 Q1、Q2 等標記行，其次問號句）。解析後檢視清單，漏掉或多抓的可在下方「新增研究問題」手動補，或刪除不正確的項目。</li>
+<li>逐題補齊欄位：編號（如 RQ1）、研究問題、研究方法、證據／資料來源，並勾選「回答章節」（可多選）。補完按該題「儲存」。</li>
+<li>看上方統計卡：研究問題總數、已指定回答章節、已填研究方法、已填證據、待補缺口。缺口應逐步歸零。</li>
+<li>看每題徽章：「回答章節有引用／未見引用」檢查回答章節是否有引用標記；「結論有回應／結論未回應」檢查結論章是否提到該編號。下方「提醒」會列出未指定章節、未填方法／證據等缺口，逐項補齊後再看一次。</li></ol>
+<figure><img src="images/ch10-1-argument.jpg" alt="案例圖 11-1　論證一致性：統計卡看缺口數，研究問題對照表逐題勾選回答章節、補方法與證據。"><figcaption>案例圖 11-1　論證一致性：統計卡看缺口數，研究問題對照表逐題勾選回答章節、補方法與證據。</figcaption></figure>
+
+<p>判讀原則：每個研究問題都要能指出「在哪一章回答、用什麼方法、證據是什麼、結論如何回應」。對照表補齊後，口試時就是你的答辯地圖。</p>
+<h2>11.2　圖表管理</h2>
+<ol><li>按「掃描內文圖表」，系統掃描已儲存草稿中的圖／表編號（例如圖 3-1、表格 2-1）自動登記，並盡量帶入標題與所在章節。</li>
+<li>檢視清單：每筆可改類型（圖／表）、編號、標題、所在章節，改完按「儲存」；掃描漏掉的在下方「新增圖表」手動補，誤登的刪除。</li>
+<li>看提醒：編號順序問題（缺號、重複、格式不一致）列在「編號順序問題」；每筆徽章顯示「內文引用 N 次」或「內文未引用」——圖表應在內文被提到（例如「如圖 3-1 所示」），未引用的請補內文說明或移除該圖表。</li>
+<li>看「與 Word 母版圖表目錄對照」：有母版時顯示母版圖目錄／表目錄項數，以及「母版目錄有、登記表缺」與「登記表有、母版目錄缺」兩份清單，逐項補登記或回 Word 修正目錄。尚無母版時會提示無法對照，匯入 Word 母版後即可檢查（見 12.1）。</li></ol>
+<figure><img src="images/ch10-2-figures.jpg" alt="案例圖 11-2　圖表管理：掃描內文自動登記，徽章顯示內文引用次數，下方與 Word 母版圖表目錄對照。"><figcaption>案例圖 11-2　圖表管理：掃描內文自動登記，徽章顯示內文引用次數，下方與 Word 母版圖表目錄對照。</figcaption></figure>
+
+<div class="box"><b>注意</b>　平台插入的圖片／表格在寫作頁「本章圖表」清單編輯（第 5 章）；母版原有圖表仍在 Word 中維護。本區管理圖表清單與編號一致性，另有圖表交叉檢查（見 11.5）。</div>
+<h2>11.3　引用品質</h2>
+<p>上方統計卡顯示文獻總數、內文已引用筆數（標示標記與純文字各幾筆、去重後總數）、近十年文獻比例（標示起算年份與「幾筆／有年份筆數」）。</p>
+<div class="box"><b>統計口徑（v1.6.1）</b>　「內文已引用」與下方「各章引用密度」同時計入兩種引用形式：平台引用標記 {作者, 年份 #ID}，以及內文純文字引用——（作者，年份）、(Author, Year)、作者（年份）、Author et al. (Year)、作者等人（年份）、A與B（年份）等常見格式，以第一作者（中文用全名、英文用姓）＋年份比對文獻庫。所以 Word 匯入、引用是手打文字的論文也會正確顯示已引用筆數與密度；同一文獻兩種形式都出現只算一筆已引用，引用次數則逐次計。參考文獻章本身不掃描（條目不是引用）。比對不到的寫法（如只寫姓的中文引用、年份錯誤）不會計入，請回內文核對寫法或改插平台標記。</div>
+<p>下方依序分組列出問題文獻，每筆右側可直接切換「二手引用」勾選與閱讀狀態（已讀原文／只讀摘要／未讀），變更後統計立即更新：</p>
+<figure><img src="images/ch10-3-citation-quality.jpg" alt="案例圖 11-3　引用品質：統計卡看近十年比例，分組清單逐筆切換二手引用與閱讀狀態。"><figcaption>案例圖 11-3　引用品質：統計卡看近十年比例，分組清單逐筆切換二手引用與閱讀狀態。</figcaption></figure>
+
+<ul><li><b>超過十年文獻：</b>確認是否仍具代表性（經典理論可保留），或補充較新文獻。</li>
+<li><b>缺年份文獻：</b>補齊年份後才能計入近十年比例。</li>
+<li><b>二手引用：</b>你標記為轉引自他人文獻者，盡量查閱並改引原始文獻。</li>
+<li><b>只讀摘要／已引用但未讀：</b>重要論點應讀原文確認，避免誤引；讀完後把閱讀狀態改為「已讀原文」。</li>
+<li><b>候選未引用：</b>評估後不用就刪除或保留候選，要用就到寫作頁插入引用標記。</li></ul>
+<p>最下方「各章引用密度」表列出每章字數、引用次數、不同文獻數與每千字引用。文獻探討章密度應明顯高於其他章；某章完全沒有引用時，檢查是否漏引用，或內文寫法與文獻庫作者／年份對不上（口徑見上方說明；平台標記插入方式見第 6 章）。</p>
+<div class="warn"><b>重要限制</b>　引用品質只檢查文獻庫資料與引用（標記與純文字）的完整性，不判斷引用內容是否正確支持你的論述，也不等同 Turnitin；引用是否恰當仍須自己回到原文核對。</div>
+<h2>11.4　章節字數與結構配比</h2>
+<ol><li>看上方統計：總字數、章節數、結構提醒數。</li>
+<li>看各章橫條圖與表格：字數、占比、段落數、平均段長、最長段、目標字數。占比過高或過低的章節會在「結構提醒」中標示。</li>
+<li>看「段落長度分布」：短段（&lt;100 字）／中段（100–299 字）／長段（300–599 字）／超長段（≥600 字）各幾段。超長段通常應拆段或加小標；短段過多則論述可能太破碎。</li>
+<li>依提醒回寫作頁調整：文獻探討過長可精簡堆砌段落，討論／結論過短應補分析與回應研究問題（對照 11.1）。調整後儲存草稿，再回本頁確認占比與提醒變化。</li></ol>
+<figure><img src="images/ch10-4-wordcount.jpg" alt="案例圖 11-4　章節字數與結構配比：總字數與各章占比橫條圖，失衡章節在結構提醒中標示。"><figcaption>案例圖 11-4　章節字數與結構配比：總字數與各章占比橫條圖，失衡章節在結構提醒中標示。</figcaption></figure>
+
+<p>字數口徑：全站統一為「不含空白與引用標記」的字數，總覽草稿字數、寫作頁章節字數與本頁總字數算法相同、數字一致。</p>
+<p>配比沒有絕對標準，提醒只是失衡警訊；最終以系上規範與指導教授意見為準。</p>
+<h2>11.5　圖表交叉檢查（1.8.0-dev 新增）</h2>
+<p>論文檢查頁另有「圖表區塊交叉檢查」，針對平台插入的圖片／表格（第 5 章）逐項提醒：未放置區塊、壞／重複標記、內文參照可能過期、編號衝突（含母版未登錄圖說占用）、登錄與區塊不一致、圖片遺失。只提醒並附建議，不自動改內文或編號；依提醒回寫作頁修正後重新檢查。畫面見案例圖 5-7。</p>
+<h2>11.6　無支撐主張掃描 B1（1.8.16-dev 新增）</h2>
+<p>段落含「仍顯不足／尚無研究／鮮少／普遍認為／研究缺口」等缺口或主張措辭、但同段沒有引用標記也沒有純文字引用時，列警告（章節、段落摘錄、命中措辭）。修正方式：補上支撐文獻，或加限定語「就研究者蒐集的文獻而言」縮小主張範圍；已有限定語的段落不警告。</p>
+<h2>11.7　同一文獻多處描述一致性 B2（1.8.16-dev 新增）</h2>
+<p>擷取每處引用句附近的方法詞（訪談／問卷／個案／實驗／調查）與數字（如 89 家、187 份），跨章節與表格文字比對：同一文獻一處寫訪談、另一處寫問卷，或同單位數字不一致，列警告附兩處摘錄；並與文獻中文摘要對照，不符提示回原文核對。自動比對只能抓不一致，<b>是否符合原文仍須作者確認</b>。</p>
+<figure><img class="mid" src="images/manual-1.8.16-dev-07-checks-b1b2.png" alt="案例圖 11-5　論文檢查 B1 無支撐主張（命中「仍顯不足」）與 B2 描述一致性（Chau 1997 訪談 vs 問卷、120 家 vs 89 家）警告（1.8.16-dev 實擷，示範論文）。"><figcaption>案例圖 11-5　論文檢查 B1 無支撐主張（命中「仍顯不足」）與 B2 描述一致性（Chau 1997 訪談 vs 問卷、120 家 vs 89 家）警告（1.8.16-dev 實擷，示範論文）。</figcaption></figure>
+<h2>11.8　訪談大綱對應檢查 B3（1.8.16-dev 新增）</h2>
+<p>論文檢查頁可編輯訪談題目清單，每題標對應的研究問題編號，或標「不列入研究問題」（如延伸討論題）。檢查三件事：每個研究問題至少有一題對應；題目未對應或編號不存在；標不列入的題目卻掛了研究問題（範圍前後矛盾）。研究問題本身的資料／分析方法對照見 11.1。</p>
+<div class="box"><b>畫面說明（截圖待補）：</b>訪談大綱題目編輯與對應警告。</div>
+<h2>11.9　文體掃描 B4（1.8.16-dev 新增）</h2>
+<p>掃描口語詞（卡在／拍板／划算／搞定…）與文言套語（具高度／亦為／之核心議題…），命中列章節、詞、次數與摘錄；高頻關注詞（如「核心」）顯示全文與各章次數；各章口語／文言密度（每千字）對比表，一眼看出哪章文體跳掉。詞表可自行編輯增刪。</p>
+<div class="box"><b>畫面說明（截圖待補）：</b>文體掃描命中清單與各章密度對比表。</div>
+<h2>11.10　引用交叉核對（1.8.15-dev 新增）</h2>
+<p>論文檢查頁彙總內文引用與文獻表的一一對應：<b>orphan</b>（內文純文字引用找不到對應文獻）、文獻表有但內文沒引用、同一文獻敘述式／括號式兩式混用（資訊提示，不一定是錯）、內文形狀問題（兩位作者誤用 et al.／等人、敘述式重複作者）。送審前這區應清到 orphan 0（見第 20 章）。</p>
+<h1>12　Word 匯出與匯入</h1>
+<p>v1.4.9 起，匯入與匯出是一組的：<b>匯入的 Word 原檔就是你的匯出母版</b>。你在平台改內容，匯出時沿用原檔的格式、頁首頁尾與目錄，只換上最新文字，不必再自己套版。</p>
+<figure><img src="images/ch11-word.jpg" alt="案例圖 12-1　Word 匯出／匯入區：顯示目前母版檔名與匯入日期，匯出自動套用母版，也可移除母版。"><figcaption>案例圖 12-1　Word 匯出／匯入區：顯示目前母版檔名與匯入日期，匯出自動套用母版，也可移除母版。</figcaption></figure>
+
+<h2>12.1　匯入 Word（載入既有論文，並存為匯出母版）</h2>
+<ol><li>總覽頁按「匯入 Word」，上傳你的 .docx 草稿。</li>
+<li>系統先預覽：依 Heading 1/2/3 標題樣式拆分章節，參考文獻段落逐條解析（中英 APA 盡力解析作者、年份、標題、出處、卷期頁、DOI），並顯示從封面讀到的基本資料。</li>
+<li>勾選要匯入的章節與文獻，按「確認匯入」。匯入是附加、不會覆蓋現有草稿；標題重複自動加「（匯入）」後綴；文獻自動去重。確認匯入後，原檔同時存為你的匯出母版（每人一份，新的覆蓋舊的）。</li>
+<li>解析不出的文獻標「待補」並保留原文，請到文獻頁自行補齊，系統不會捏造。</li></ol>
+<p><b>匯入時自動處理的三件事：</b></p>
+<ul><li><b>章節編號自動補回：</b>原稿標題若用 Word 多層次清單自動編號（第1章／1.1／1.1.1，編號不在標題文字裡），匯入時依標題層級自動補回，章節名不會只剩後半。編號已寫在標題文字裡的（第一章、第一節、一、）保留原文，不會重複補。摘要、Abstract、附錄、參考文獻不補編號；目錄／圖目錄／表格目錄頁不會被匯入成章節。</li>
+<li><b>封面基本資料自動填入：</b>封面上的中文題目、英文題目、指導教授、研究生姓名、學號、學程／系所會自動填入論文基本資料，<b>只補空白欄位、不覆蓋你已填的值</b>；封面指導教授是底線或空白時不會誤填。匯入完成訊息會列出自動填入的欄位。</li>
+<li><b>參考文獻預設列入匯出：</b>原文件的參考文獻匯入後預設為「已引用」，匯出 Word 全部保留；不想列入的，到文獻頁把該筆改為「候選」或刪除，匯出才排除。重新匯入同一份文件時，重複文獻會自動升級為已引用，不用刪掉重來。</li></ul>
+<div class="box"><b>注意</b>　匯入章節拆錯，通常是原稿標題沒套標題樣式。先在 Word 裡把章、節標題分別套上「標題 1」「標題 2」樣式，再重新匯入。重新匯入同一份文件，章節會多一份「（匯入）」後綴；不想重複，可先封存清除再匯入（第 15 章），或匯入後刪掉舊章節——母版對應的是這次匯入的新章節。</div>
+<h2>12.2　匯出 Word（套用匯入母版，v1.4.8 新增）</h2>
+<p>總覽頁 Word 匯出／匯入區會顯示目前母版的檔名與匯入日期。按「匯出 Word」：</p>
+<ul><li><b>有母版時：</b>以匯入原檔為底匯出——樣式、章節編號、節設定、頁首頁尾、封面、目錄／圖目錄／表格目錄、原圖表全部沿用原格式，只把平台最新章節文字寫回對應段落。平台新增的章節以母版標題樣式插入、編號自動產生；平台刪除的章節匯出時移除；參考文獻依平台清單重寫（APA 排序，見 6.4；保留母版段落樣式，期刊名／書名斜體與懸掛縮排由平台產生）；封面同步你在平台改過的題目、姓名、學號、指導教授。匯出完成訊息會標明是否套用母版。</li>
+<li><b>沒有母版時</b>（直接在平台寫、未匯入過 Word）：維持一般匯出——封面＋目錄＋內文（引用標記轉 APA 文內引用）＋參考文獻。</li>
+<li><b>移除母版：</b>匯出區可移除母版，移除後回到一般匯出；之後重新匯入 Word 會再存新母版。</li></ul>
+<p>開啟匯出的 Word 後，請按 <b>Ctrl+A</b> 再按 <b>F9</b>，更新目錄、圖目錄、表格目錄與頁碼（平台無法代算頁碼，目錄條目與頁碼要靠 Word 重算）；之後再依系上格式規範微調。平台新插入圖表的圖目錄收錄與 SEQ 重編號待 Steve 在 Word 實測（見 5.4 待驗證事項），F9 後請核對編號與內文參照。建議匯出送件前先跑一次原創性自我檢查（第 10 章）。</p>
+<div class="box"><b>母版匯出的限制</b>　平台可插入圖片與簡單表格並寫入母版對應位置（第 5 章），但不是所見即所得編輯器，公式不能在平台編輯；母版原圖表保留原位、修改仍回 Word，若你在平台大幅改寫該節文字，圖表位置可能與新文字對不上，需回 Word 微調。被改寫段落內的交叉參照欄位會轉為靜態文字。母版只存最後一次匯入的版本，換母版請重新匯入。</div>
+
+<h2>12.3　匯入防呆、母版補掛與取代章節（v1.6.9／v1.6.10 新增）</h2>
+<p><b>匯入是附加合併、不是取代。</b>工作區已有章節時，匯入預覽會顯示警告：新章節接在現有章節後面、重複標題加「（匯入）」後綴、文獻合併進文獻庫、Word 母版被匯入檔案取代。必須勾選「我了解匯入會附加合併」才能確認匯入。若要換一篇新論文，請先封存目前這篇再匯入。</p>
+<p><b>只補掛 Word 母版：</b>若章節已在平台編輯、只是匯出母版遺失（例如還原了不含母版的舊版封存），在匯入預覽按「只補掛 Word 母版（不匯入章節與文獻）」，系統只把原始 Word 檔設為匯出母版並依標題對應現有章節，不會更動你編輯的章節、文獻與基本資料；之後匯出即沿用原格式、圖表與目錄頁。</p>
+<p><b>取代章節、保留文獻（v1.6.10 新增）：</b>若你在外部 Word 改了圖、表與內文，想讓平台章節與母版跟著更新、但保留平台文獻庫與 PDF 連結，在匯入預覽按「取代章節、保留文獻」。現有章節會被檔案章節取代、母版換成此檔案；既有文獻完全不動（欄位、狀態、PDF 連結保留），只新增檔案裡的新文獻；基本資料只填空白。圖表登錄與研究問題回答章節會依標題重掛到新章節。平台上改過但 Word 檔裡沒有的內容會消失，取代前系統會自動建版本快照（見 14.1），仍建議先封存備份，並需勾選確認。平台插入的圖表在取代時的保留／重掛規則見 5.5。</p>
+<p><b>還原與匯出警告：</b>還原不含 Word 母版的封存時，還原前與還原後都會警告；無母版匯出時訊息會提醒一般格式不含原檔圖表與目錄頁。</p>
+<div class="box"><b>畫面說明（截圖待補）：</b>匯入預覽下方為附加合併警告框與取代警告框（各含確認勾選），按鈕為：確認匯入、取代章節保留文獻、只補掛 Word 母版、取消（截圖待補）。</div>
+<h2>12.4　圖說／表說去重：匯入不進草稿、匯出不重複（1.8.14-dev）</h2>
+<ul><li><b>匯入：</b>母版圖說／表說段落（Caption 樣式、SEQ 欄位、表說形狀行）不再寫進草稿，匯入預覽顯示「略過 N 行圖說/表說」；正文引用句（如「如表格 2-2 所示」）保留不誤刪。附錄表說（A-1 形狀）也認得並登錄。</li>
+<li><b>匯出：</b>草稿殘留的表說行與母版同標題時只保留母版那一行；無母版匯出與新章節插入母版匯出同樣去重，不再出現同一表說兩三次。目錄更新後黑字無底線、關鍵字僅標籤粗體、編號段落懸掛對齊（1.8.8–1.8.11-dev 修復）。</li>
+<li><b>既有草稿</b>已有重複表說行者，用寫作頁清理工具處理（見 4.8）；重複匯入同名章節的「（匯入）」後綴會自動編號，不再同名並存。</li></ul>
+<p>匯出後仍請在 Word 全選 Ctrl+A 按 F9 更新目錄／圖目錄／表格目錄，並核對編號（見 5.4 待驗證事項）。</p>
+<h1>13　教授唯讀分享連結與段落批註</h1>
+<p>1.8.0-dev 新增：不必匯出 Word 寄來寄去，給指導教授一條唯讀連結即可檢視進度並逐段批註，批註處理狀態在平台內追蹤。</p>
+<h2>13.1　建立分享連結（作者）</h2>
+<p>左側「分享與批註」頁可建立教授唯讀連結：有效期 1–365 天（預設 30 天），可加標籤（例如「期中檢視」）。<b>連結只在建立當下顯示一次</b>，請立即複製傳給教授；系統只保存連結的雜湊，之後無法再顯示原文，遺失只能撤銷重建。清單可看每條連結的狀態、到期日與檢視次數，並可隨時撤銷，撤銷或到期立即失效。連結等同鑰匙：拿到連結的人都能唯讀檢視並批註，請勿公開張貼。</p>
+<figure><img class="mid" src="images/manual-1.8.0-dev-07-share-mgmt.png" alt="案例圖 13-1　作者端「分享與批註」：建立連結、狀態／到期／檢視次數與撤銷。"><figcaption>案例圖 13-1　作者端「分享與批註」：建立連結、狀態／到期／檢視次數與撤銷。</figcaption></figure>
+<h2>13.2　教授唯讀檢視（免註冊）</h2>
+<p>教授開啟連結即可檢視，不需註冊：論文基本資料（不含學號）、進度摘要（章節完成／撰寫中、總字數、文獻引用數、任務與 AI 紀錄僅計數）、章節目錄與內容、文獻清單（僅書目欄位，不含私人筆記、摘要與 Drive 連結）。私人筆記、任務明細、LLM 金鑰永遠不會出現在分享頁。</p>
+<figure><img class="mid" src="images/manual-1.8.0-dev-08-professor-view.png" alt="案例圖 13-2　教授唯讀檢視：基本資料、進度摘要卡與章節目錄。"><figcaption>案例圖 13-2　教授唯讀檢視：基本資料、進度摘要卡與章節目錄。</figcaption></figure><figure><img class="narrow" src="images/manual-1.8.0-dev-16-professor-narrow.png" alt="案例圖 13-3　教授檢視手機窄版（390px），無水平溢出。"><figcaption>案例圖 13-3　教授檢視手機窄版（390px），無水平溢出。</figcaption></figure>
+<h2>13.3　段落批註與處理追蹤</h2>
+<p>教授在任一段落下方點「批註此段」，填顯示名稱與意見即可送出（錨點＝章節＋段落＋引用原文快照）。作者在「分享與批註」頁看到批註清單，可回覆、標記「已解決」／重新開啟，並依未處理／已解決／全部篩選；教授在已解決批註下再回覆會自動重開。章節改寫到原文找不到、或章節被刪除時，批註保留並標示 orphan，引用快照不消失，不會遺失教授意見。</p>
+<div class="warn"><b>封存還原注意：</b>批註（含回覆與狀態）會納入封存並還原；<b>分享連結不入封存、還原不復活任何舊連結</b>，封存清空與還原都會刪除既有連結（畫面會警告），教授需由作者重新建立連結。</div>
+<figure><img class="mid" src="images/manual-1.8.0-dev-09-professor-annotation.png" alt="案例圖 13-4　教授對段落批註（顯示名稱＋意見）。"><figcaption>案例圖 13-4　教授對段落批註（顯示名稱＋意見）。</figcaption></figure><figure><img class="mid" src="images/manual-1.8.0-dev-10-author-annotation.png" alt="案例圖 13-5　作者端批註清單：引用快照、回覆與標記已解決。"><figcaption>案例圖 13-5　作者端批註清單：引用快照、回覆與標記已解決。</figcaption></figure><figure><img class="mid" src="images/manual-1.8.0-dev-11-author-resolved.png" alt="案例圖 13-6　批註標記已解決後的狀態與篩選。"><figcaption>案例圖 13-6　批註標記已解決後的狀態與篩選。</figcaption></figure><h1>14　版本快照、回收桶與自動備份</h1>
+<p>1.8.0-dev 新增三層保護：快照讓你回到任一版本點，回收桶救回誤刪，自動備份由系統定期保存；與封存（第 15 章）的差別見 14.4。</p>
+<h2>14.1　版本快照、diff 與還原</h2>
+<p>左側「版本與備份」頁：把目前整包論文（章節、文獻、任務、筆記、AI 紀錄、圖表、批註、Word 母版）存成一個版本點，可填名稱與備註（例如「初稿完成／寄給教授前」）。破壞性操作前系統自動建快照：封存並清空、封存還原、Word 取代章節匯入、快照／備份還原、單章還原（無內容不建）。快照不含教授分享連結與 AI 金鑰；還原會刪除既有分享連結，需重新建立。快照不隨封存清空消失。</p>
+<p><b>比對 diff：</b>選一個快照與目前工作區（或另一快照）比對，顯示章節新增／刪除／變更／未變更統計，逐段紅刪綠增；長段未變更會摺疊、過長截斷會明示。<b>單章還原：</b>在 diff 中把某一章還原回快照版本（還原前自動快照目前狀態；引用／圖表標記對不到時警告，不自動改寫）。<b>整包還原：</b>整個工作區回到快照（同樣先自動快照）。</p>
+<figure><img class="mid" src="images/manual-1.8.0-dev-12-snapshots-diff.png" alt="案例圖 14-1　版本快照清單與章節 diff（紅＝快照有、對象沒有；綠＝對象新增），含「單章還原此章」。"><figcaption>案例圖 14-1　版本快照清單與章節 diff（紅＝快照有、對象沒有；綠＝對象新增），含「單章還原此章」。</figcaption></figure><figure><img class="narrow" src="images/manual-1.8.0-dev-17-snapshots-narrow.png" alt="案例圖 14-2　「版本與備份」手機窄版。"><figcaption>案例圖 14-2　「版本與備份」手機窄版。</figcaption></figure>
+<h2>14.2　回收桶</h2>
+<p>刪除章節、文獻、筆記、任務不再立即消失，先進「版本與備份」頁的回收桶，保留 30 天，逾期於開啟清單時自動永久刪除。回收桶內可還原或永久刪除；章節還原會重映射圖表標記，文獻 PDF 保留到永久刪除才刪檔（章節圖片檔不自動刪，由管理員儲存空間管理處理，見 17.5）。刪除確認文字會明示回收桶與保留期。回收桶只看得到自己的項目。</p>
+<h2>14.3　自動定期備份</h2>
+<p>管理員啟用後，系統定期為每位核准使用者保存一份封存 JSON 備份（預設每 24 小時、保留 7 份，超過刪最舊）。作者在「版本與備份」頁可立即備份、下載、還原（還原前自動快照）、刪除自己的備份。備份不含分享連結與 AI 金鑰，還原同樣刪除既有分享連結。</p>
+<div class="warn"><b>誠實限制：</b>雲端版在無人使用時服務會休眠（scale-to-zero），排程備份可能延遲到下次有人使用時才執行，不是精確到分鐘的保證；管理員可另設外部排程定時觸發（見 17.6）。Docker 單機版容器持續運行時排程正常執行。備份與快照都不能取代你自己的封存下載：重要節點請另外下載封存檔保存。</div>
+<figure><img class="mid" src="images/manual-1.8.0-dev-13-recycle-backup.png" alt="案例圖 14-3　回收桶（保留 30 天、還原／永久刪除）與自動備份清單。"><figcaption>案例圖 14-3　回收桶（保留 30 天、還原／永久刪除）與自動備份清單。</figcaption></figure>
+<h2>14.4　快照、備份、封存怎麼分</h2>
+<table><tr><th style="width:16%">機制</th><th>定位</th></tr>
+<tr><td>版本快照</td><td>平台內版本點，可 diff、單章還原；適合大改版、全部取代、寄給教授前。</td></tr>
+<tr><td>自動備份</td><td>系統定期保存的封存 JSON；適合防呆與災難還原，但雲端排程可能延遲。</td></tr>
+<tr><td>封存</td><td>你下載到自己手上的檔案（第 15 章）；適合換論文、跨環境搬移、長期保存。</td></tr></table>
+<p>重要節點三者都留，不要只靠其中一種。</p><h1>15　封存與清空</h1>
+<p>要換一篇新論文、或想保存目前版本時，用總覽頁下方「封存與清空」：一鍵把目前論文的全部記錄（基本資料、章節全文、文獻含網路來源、任務、筆記、AI 紀錄、原創性檢查報告、研究問題對照、圖表清單、教授批註含回覆與狀態、Word 母版含檔案本體）打包成註明時間的封存，然後全部重置，即可載入新論文，不會看到上一篇的任何殘留。帳號、AI 金鑰與管理員資料不受影響。</p>
+<ol><li>填封存名稱（預設「封存 年-月-日 時:分」），選擇是否同時清空論文題目、指導教授與研究架構（作者姓名、學號、學程保留）。</li>
+<li>按封存並清空，依提示輸入「清空」二字二次確認。</li>
+<li>封存清單顯示每份封存的時間與各項筆數（章節、文獻、任務、筆記、AI 紀錄、原創性報告、研究問題、圖表、批註，及是否含 Word 母版），可隨時「還原」。還原前系統會自動封存目前狀態，不怕遺失；引用標記、研究問題回答章節、圖表所在章節與母版章節對應會自動對應到還原後的新編號，不會斷鏈，母版還原後可直接匯出。舊版封存（v1.6.6 以前）缺少的新項目視為空集合，還原照樣清空現有殘留。</li>
+<li>封存也可「下載備份」成 JSON 檔保存到自己電腦，之後「匯入備份」再載回；不需要的封存可刪除。</li></ol>
+<div class="warn"><b>封存的邊界（1.8.0-dev 起，1.8.16-dev 另納入檢查設定與 AI 評審意見）：</b>教授分享連結不入封存，封存清空與還原都會刪除既有連結、還原不復活舊連結（畫面會警告並回報刪除條數），還原後需重新建立連結給教授（見 13.3）。平台插入圖片的<b>圖片本體不入封存</b>，只存圖說、編號與標記對應；同環境還原且圖片檔還在時自動掛回，跨環境或圖片已刪時顯示「圖片遺失」佔位，搬移前請另外備份圖片原檔（見 5.5）。版本快照不隨封存清空消失（見 14.1）；封存並清空、封存還原前系統都會自動建快照。</div><h1>16　任務與筆記</h1>
+<p>「任務／筆記」頁左側管理寫作任務（例如「完成第三章研究方法」「訪談逐字稿整理」，可標完成），右側放研究筆記（文獻心得、訪談重點、待查問題）。兩欄分隔線可拖曳調寬，寬度會記住。建議把論文進度規劃（各章期限、口試時程）建為任務，逐項勾銷；也可把「每章完成後跑原創性檢查」「送 Turnitin 前全篇自查」建為任務提醒自己。</p>
+<p>刪除的任務與筆記會先進回收桶，保留 30 天可還原（見 14.2）。教授分享頁只顯示任務與 AI 紀錄的計數，不顯示任務明細與筆記內容（見 13.2）。</p><h1>17　管理員功能</h1>
+<p>本章僅管理員需要。管理員登入後側邊欄多「管理」分頁（管理員後台）。</p>
+<h2>17.1　待審核申請（帳號核准）</h2>
+<p>新同學申請帳號後，會先出現在「待審核申請」清單，核准前無法登入：</p>
+<ul><li>待審核申請清單：逐筆顯示申請時間、姓名（顯示名稱）與 email，方便辨識申請人身分；標題旁數字為待審核件數。</li>
+<li>核准／拒絕：每筆申請有「核准」與「拒絕」按鈕。按核准後，該同學即可用申請時的 email＋密碼登入；按拒絕後，該帳號登入時會顯示「帳號申請未通過」。</li>
+<li>建議先核對姓名與 email 是否為班上同學，再核准；不認識的申請直接拒絕。</li></ul>
+<h2>17.2　同學帳號管理</h2>
+<ul><li>同學列表：email、顯示名稱、角色、狀態、核准狀態、註冊日期，以及每人的章節數、文獻數、AI 紀錄數與今日 AI 用量。核准狀態欄可一眼看出每位同學是已核准、待審核或未通過。</li>
+<li>每日配額：調整每位同學的 AI 每日使用上限。</li>
+<li>重設密碼：產生 12 碼臨時密碼，只顯示一次，請私下交給同學並提醒保管。</li>
+<li>設／取消管理員：可把同學升為管理員或降回研究生。管理員不能停用、降級、刪除自己，也不能撤銷自己的核准，避免把自己鎖在外面。</li></ul>
+<h2>17.3　停用與刪除用戶</h2>
+<p>兩者差異務必分清：</p>
+<table><tr><th style="width:20%">操作</th><th style="width:58%">效果</th><th>可否恢復</th></tr>
+<tr><td>停用（可恢復）</td><td>該帳號無法登入，已登入的連線也會被拒絕；論文與文獻資料完整保留</td><td>可，按「啟用」即恢復</td></tr>
+<tr><td>刪除（不可逆）</td><td>連帶刪除該用戶的論文基本資料、章節、文獻、任務、筆記、AI 紀錄、封存與帳號本身；刪除後不能登入，舊登入憑證失效</td><td>不可；僅能從刪除前自動備份下載資料查閱</td></tr></table>
+<p>停用／啟用：同學列表每列有「停用（可恢復）」按鈕，停用後變為「啟用」。暫時不讓某位同學使用、或帳號疑似被盜用時，先停用即可，不必刪除。</p>
+<p>刪除用戶：每列紅色「刪除（不可逆）」按鈕。按下後須輸入該用戶的 email 二次確認，輸入正確才能執行，避免誤刪。刪除前系統會自動把該用戶的全部資料（基本資料、章節、文獻、任務、筆記、AI 紀錄、所有封存與版本快照）備份成一筆紀錄保存，但不保存密碼與 LLM 金鑰；回收桶、自動備份檔、分享連結與批註等記錄一併清除。</p>
+<h2>17.4　已刪除用戶備份</h2>
+<p>管理頁下方「已刪除用戶備份」列表保存每次刪除前的自動備份，顯示用戶姓名、email、刪除時間與內容統計（章節／文獻等數量）。點「下載備份」可取得完整 JSON 檔，供日後查閱或人工還原資料。備份與被刪帳號脫鉤，不會隨帳號消失；請妥善保管下載的備份檔，內含同學論文內容。</p>
+
+<h2>17.5　儲存空間管理（v1.6.8 新增，管理員）</h2>
+<p>管理頁「儲存空間管理」列出儲存空間全部檔案（雲端版為 Supabase Storage；Docker 單機版為本機 uploads 目錄），每列顯示檔名、大小、上傳者與引用狀態（分類已納入自動備份檔、快照／回收桶與文獻附件引用，避免誤刪仍被引用的檔案），並在上方顯示總用量（雲端版另顯示免費額度 1 GB 占比）與各狀態筆數／容量。可用「全部／現行引用／封存引用／孤兒檔案」按鈕篩選。</p>
+<table><tr><th style="width:20%">狀態</th><th>意義與處理</th></tr>
+<tr><td>現行引用</td><td>仍被現行文獻或 Word 母版使用。勾選停用、不可刪除，後端也會拒絕整批刪除。</td></tr>
+<tr><td>封存引用</td><td>被某份論文封存引用；刪掉後該封存還原時將缺這份 PDF。確認封存不再需要才刪。</td></tr>
+<tr><td>孤兒檔案</td><td>沒有任何文獻或封存引用（多為刪除封存後留下的 PDF 本體）。可勾選清理釋出容量。</td></tr></table>
+<p><b>刪除原則：系統不會自動刪除任何檔案。</b>只有管理員勾選並在確認視窗核准的檔案才會刪除，刪除不可逆；刪除封存本身仍不連帶刪 PDF 本體，孤兒檔案一律由此介面由管理員決定清理。</p>
+<div class="box"><b>畫面說明（截圖待補）：</b>管理頁依序為待審核申請、所有帳號、儲存空間管理（用量摘要＋狀態篩選按鈕＋「刪除勾選」按鈕＋檔案表格）、已刪除用戶備份。</div>
+<h2>17.6　系統健康、自動備份設定與告警（1.8.0-dev 新增，管理者）</h2>
+<p>管理頁新增「系統健康與自動備份」：資料庫狀態、使用者／內容計數、儲存用量與分類、備份狀態、近 7 天錯誤與近期告警；自動備份設定（啟用／間隔／保留份數）也在此調整。備份失敗、排程失敗、未預期伺服器錯誤會寫入告警紀錄（訊息經清理遮罩，不存請求內容與 token）。外部排程可呼叫 <code>POST /api/admin/backup/run-due</code>（管理員 token 或備份排程密鑰 header）定時觸發到期備份，設定方式見專案文件 docs/BACKUP_MONITORING.md。</p>
+<div class="warn"><b>告警通知現況：</b>webhook／email 欄位目前僅為設定佔位，<b>不會實際寄送</b>（webhook 只回主機遮罩、測試告警只寫紀錄），畫面與文件皆明示；請以管理頁告警紀錄為準，不要以為沒收到通知就是沒事。</div>
+<figure><img class="mid" src="images/manual-1.8.0-dev-14-admin-health.png" alt="案例圖 17-1　管理頁健康總覽與自動備份設定。"><figcaption>案例圖 17-1　管理頁健康總覽與自動備份設定。</figcaption></figure><figure><img class="mid" src="images/manual-1.8.0-dev-15-admin-alerts.png" alt="案例圖 17-2　告警設定（佔位，不實際寄送）與告警紀錄。"><figcaption>案例圖 17-2　告警設定（佔位，不實際寄送）與告警紀錄。</figcaption></figure><h1>18　常見問題與故障排除</h1>
+<table><tr><th style="width:34%">問題</th><th>處理方式</th></tr>
+<tr><td>註冊後為什麼不能登入？</td><td>新帳號須經管理員核准才能登入。申請後畫面顯示「等待管理員核准」屬正常，請聯絡管理員 Steve 核准後再用同一組 email＋密碼登入；若顯示「帳號申請未通過」，也請聯絡 Steve 說明。</td></tr>
+<tr><td>換另一個 email 註冊，畫面卻顯示舊帳號／管理員身分？</td><td>舊版瀏覽器殘留前一位使用者的登入狀態所致。請先登出（登入頁會顯示目前登入者與登出按鈕），按 Ctrl+Shift+R 強制重新整理後再註冊；新版註冊時會自動清除舊登入狀態，註冊完成應停留在登入頁並顯示等待核准。</td></tr>
+<tr><td>畫面還是舊版、找不到新功能</td><td>按 Ctrl+Shift+R 強制重新整理。側邊欄找不到「原創性檢查」、或側邊欄找不到「論文檢查」、行為與本手冊 1.8.16-dev 測試版不符時，先強制重新整理再試。</td></tr>
+<tr><td>文獻表是空的／說草稿中尚無引用標記</td><td>本章引用若是匯入的純文字（如（DeLone &amp; McLean, 2003）），平台不認得；用寫作頁「純文字引用轉標記」轉成標記後再產生（見 6.6）。新插入標記後確認自動儲存完成。</td></tr>
+<tr><td>表說在草稿裡重複好幾行</td><td>舊版匯入殘留；寫作頁提示條開清理工具，預覽確認後刪除（刪前自動快照，見 4.8）。新版匯入已不寫入圖說行（見 12.4）。</td></tr>
+<tr><td>拖拉排序後章節編號沒跟著改</td><td>正常：拖拉只改順序／父層，編號由你自己編，點 ✎ 改標題（見 4.7）。</td></tr>
+<tr><td>文獻標題變成「(2025)」</td><td>匯入解析切壞；文獻頁 APA 檢查會抓出，有 DOI 按「DOI 重抓」逐欄確認覆寫（見 7.8）。</td></tr>
+<tr><td>Docker 更新後還是舊版／資料不見了</td><td>先確認頁尾版號與 Ctrl+Shift+R；資料在 volume emba-next-data，更新流程不會刪它。若誤跑 docker compose down -v，須用 backup-next.bat 的備份還原（見卷首快速開始）。</td></tr>
+<tr><td>找不到「設定」頁</td><td>確認已登入，看左側邊欄；畫面舊版先 Ctrl+Shift+R。</td></tr>
+<tr><td>AI 說未設定金鑰</td><td>到設定頁填自己的金鑰並測試連線（見 8.2）。原創性自我檢查不需要金鑰，未設定也能執行。</td></tr>
+<tr><td>AI 回 404 model no longer available</td><td>模型名稱過期，Gemini 改用 gemini-3.5-flash-lite，儲存後再測試連線。</td></tr>
+<tr><td>原創性檢查說沒有問題，是否代表通過 Turnitin？</td><td>不是。自查只比對自己的草稿與文獻庫，沒有 Turnitin 外部資料庫；未被標記不代表沒有問題。仍須依學校規定送正式比對（見 10.1）。</td></tr>
+<tr><td>原創性檢查抓不到我擔心的那段文字？</td><td>先確認該段已儲存、對應文獻已建進文獻庫且有摘要／筆記可比對。文獻庫沒有的來源自查比對不到，請自行核對原文並補引用。</td></tr>
+<tr><td>刪除原創性檢查報告，AI 紀錄會一起消失嗎？</td><td>不會。刪除的只是檢查報告，AI 紀錄中的「原創性自我檢查」紀錄仍保留（見 10.5）。</td></tr>
+<tr><td>文獻 PDF 上傳失敗？</td><td>先確認檔案確實是 PDF、未超過大小上限，並按 Ctrl+Shift+R 強制重新整理後再上傳一次（v1.4.2 已修復上傳問題）。仍失敗時，記下畫面錯誤訊息聯絡管理員。</td></tr>
+<tr><td>點「開啟原文」沒反應，或被瀏覽器擋下？</td><td>v1.4.3 已修復彈出視窗被阻擋的問題。先按 Ctrl+Shift+R 強制重新整理再點一次；若瀏覽器仍攔截新分頁，請允許本站開啟彈出視窗／新分頁。</td></tr>
+<tr><td>開啟原文顯示找不到（404）？</td><td>多半是切換雲端儲存之前上傳的舊 PDF，檔案不在新儲存空間。文獻紀錄本身不受影響，對該筆文獻重新上傳一次 PDF 即可（見 7.3）。若是剛上傳的新檔也 404，請聯絡管理員。</td></tr>
+<tr><td>中文檔名的 PDF 下載失敗或檔名亂碼？</td><td>v1.4.4 已修復中文檔名下載錯誤，現在可正常開啟與下載。先強制重新整理再試；舊檔若仍異常，重新上傳一次即可。</td></tr>
+<tr><td>文獻 PDF 會不會因平台更新不見？</td><td>不會。v1.4.1 起 PDF 存雲端儲存（private bucket），重新部署不再遺失。僅切換儲存方式之前上傳的舊檔需重新上傳一次；重要原文仍建議自己另存一份備份。</td></tr>
+<tr><td>匯入 Word 章節拆錯</td><td>原稿標題套上標題 1／標題 2 樣式後重新匯入。</td></tr>
+<tr><td>匯入後章節編號不見了？</td><td>v1.4.5 起會自動補回：原稿用多層次清單編號（第1章／1.1／1.1.1）匯入時依標題層級補編號，編號寫在文字裡的保留原文。若是舊版匯入的章節，請更新後重新匯入一次。</td></tr>
+<tr><td>匯入後基本資料沒自動填？</td><td>封面資料只補空白欄位，已填的值不覆蓋；封面指導教授是底線／空白時不填。預覽畫面會先顯示讀到的封面基本資料，確認匯入後才寫入（見 12.1）。</td></tr>
+<tr><td>匯出 Word 參考文獻是空的？</td><td>匯出清單列「已引用」文獻。匯入 Word 的文獻預設已引用、全部保留；若被改成候選就不會列入，到文獻頁改回已引用再匯出（見 7.2、12.1）。</td></tr>
+<tr><td>匯出沒有套母版格式？</td><td>先看總覽頁匯出區有沒有顯示母版檔名——沒匯入過 Word 就沒有母版，維持一般匯出；匯入一次並確認匯入後即存為母版。匯出完成訊息也會標明是否套用母版（見 12.2）。</td></tr>
+<tr><td>匯出後目錄／圖目錄頁碼不對、新增章節不在目錄裡？</td><td>目錄三頁有保留，但條目與頁碼要 Word 重算：開啟匯出檔按 Ctrl+A、F9，選「更新整個目錄」。</td></tr>
+<tr><td>想換匯出母版？</td><td>重新匯入新的 Word 檔，確認匯入後母版即換成新檔；或在匯出區移除母版，回到一般匯出。</td></tr>
+<tr><td>找不到「論文檢查」頁？</td><td>側邊欄在「原創性檢查」下方。找不到先按 Ctrl+Shift+R 強制重新整理，並確認你開啟的是測試版環境（正式版 v1.6.11 尚無本手冊的新功能）。</td></tr>
+<tr><td>「從緒論解析研究問題」抓不到或抓錯？</td><td>系統優先認 Q1、Q2 等標記行，其次問號句。先確認緒論已儲存、研究問題有編號或問號；仍漏抓就在「新增研究問題」手動補，誤抓的刪除即可（見 11.1）。</td></tr>
+<tr><td>「掃描內文圖表」掃不到圖表？</td><td>確認草稿已儲存，且內文有「圖 3-1」「表格 2-1」這類編號字樣；只在 Word 母版裡、平台草稿沒寫編號的圖表掃不到，請手動新增登記（見 11.2）。</td></tr>
+<tr><td>「推薦引用」沒有命中？</td><td>游標停在內容完整的段落或先選取文字再按；文獻的關鍵字與中文摘要補齊後命中率更高（見 6.3）。</td></tr>
+<tr><td>參考文獻排序規則？</td><td>1.8.15-dev 起預設 APA 7 排序（中文筆畫、英文母序），設定頁可切回舊排序（中文在前、年份新到舊）；各處一致，數字編號維持引用出現順序（見 6.4）。</td></tr>
+<tr><td>近十年文獻比例怎麼算？</td><td>以有年份的文獻為分母，起算年份顯示在統計卡上；缺年份的文獻不計入，先補齊年份（見 11.3）。</td></tr>
+<tr><td>二手引用與閱讀狀態在哪裡改？</td><td>論文檢查頁「引用品質」各分組清單中，每筆右側可勾選二手引用、切換已讀原文／只讀摘要／未讀，變更立即更新統計（見 11.3）。</td></tr>
+<tr><td>忘了密碼</td><td>聯絡管理員重設，取得臨時密碼。</td></tr>
+<tr><td>帳號被停用了怎麼辦</td><td>聯絡管理員確認原因；停用可恢復，管理員按「啟用」後即可登入，資料不受影響。</td></tr>
+<tr><td>第一次開啟反應慢</td><td>雲端主機冷啟動，第一次請求需數秒，屬正常現象。</td></tr><tr><td>分享連結遺失了？</td><td>連結只顯示一次，系統只存雜湊無法找回；撤銷舊連結、建立新連結再傳給教授（見 13.1）。</td></tr>
+<tr><td>教授說連結打不開？</td><td>檢查是否已到期或被撤銷（失效連結與不存在連結畫面相同）；重新建立一條。</td></tr>
+<tr><td>全部取代改錯了？</td><td>取代不可復原；事前先建版本快照，改錯可用單章／整包還原。回收桶救不了取代（見 4.6、14.1）。</td></tr>
+<tr><td>刪掉的章節找得回來嗎？</td><td>30 天內在回收桶還原；逾期永久刪除後只能靠快照／備份／封存（見 14.2）。</td></tr>
+<tr><td>快照和封存、備份差在哪？</td><td>快照＝平台內版本點（diff／單章還原）；備份＝系統定期保存的封存 JSON；封存＝你下載到自己手上的檔案。重要節點三者都留（見 14.4）。</td></tr>
+<tr><td>圖目錄沒有新圖？</td><td>Word 全選 Ctrl+A 後按 F9 更新欄位；仍未收錄請檢查圖說與匯出警告（見 5.4 待驗證事項）。</td></tr>
+<tr><td>草稿裡的 [[figure:1]] 可以刪嗎？</td><td>刪標記＝圖表未放置、匯出不出現；可在警告列重新插入。不要改標記數字（見 5.3）。</td></tr>
+<tr><td>自動儲存顯示失敗？</td><td>先不要關頁面，按重試或手動儲存；本機備份還在，重開章節會提示復原（見 4.5）。</td></tr>
+<tr><td>密碼連續輸錯被鎖定？</td><td>等畫面顯示的分鐘數過後再試，鎖定期間正確密碼也無法登入；忘記密碼聯絡管理員重設（見 2.5）。</td></tr>
+<tr><td>降版或用舊版開啟會怎樣？</td><td>舊版不認識新功能資料：圖表標記以純文字呈現，分享／快照等頁面不存在；資料保留在新版中，升級回來可再對應。不要用舊版覆寫新版工作區。</td></tr>
+</table><h1>19　學術誠信提醒與已知限制</h1>
+<h2>19.1　學術誠信</h2>
+<ul><li>AI 輔助是建議工具：核心論點、研究結論必須自己寫；採用 AI 建議前務必查證內容與引用，改寫成自己的文字。</li>
+<li>不要把 AI 產生的文獻或數據未經查證就寫進論文；引用一律回到原文核對。</li>
+<li>善用 AI 紀錄：每次使用自動留痕，據實確認採納狀態，揭露聲明據實填寫，符合學校生成式 AI 倫理守則的透明與責任原則。</li>
+<li>善用原創性自我檢查做送件前自查，但不要把它當成正式比對：提交前自行以學校指定系統（如 Turnitin）檢查相似度，並將結果補登到 AI 紀錄；平台不保證任何檢測結果。</li></ul>
+<h2>19.2　已知限制（1.8.16-dev 測試版）</h2>
+<ul><li>原創性自我檢查僅比對自己的草稿與文獻庫（標題／摘要／筆記／關鍵字），沒有 Turnitin 外部資料庫，不等同 Turnitin 相似度或 AI 比例，不能取代學校正式比對；未被標記不代表沒有問題。</li>
+<li><b>測試版定位：</b>1.8.16-dev 尚未合併、尚未部署到雲端正式版（雲端仍 v1.6.11），功能與畫面可能依 Steve 本機測試結果調整；正式論文請勿只依賴測試版環境，重要節點下載封存保存，Docker 環境另以 backup-next.bat 備份（見卷首快速開始）。
+<li><b>檢查工具是關鍵詞比對：</b>B1–B4、引用交叉核對與送審清單可能誤報漏報；APA 檢查只查欄位形狀、不保證內容正確；採納相似度改寫大時會低估。最終以回原文核對與指導教授判斷為準（見 11.6–11.10、第 20 章）。</li>
+<li><b>AI 原文保存：</b>AI 紀錄保存查詢與回覆全文並隨封存匯出，分享封存檔給他人前請留意內容（見 9.5）。自動網路查證未實作，已查證由作者自行印證。</li>
+<li><b>中文筆畫排序：</b>內建常見姓氏筆畫表，表外字以 Unicode 順序退路，排序結果請人工核對（見 6.4）。</li></li>
+<li><b>編輯器不是所見即所得：</b>草稿為純文字，平台插入的圖片／表格以標記行表示、在「本章圖表」清單編輯；母版原有圖表的修改仍回 Word。目錄／圖目錄頁碼與編號需開啟 Word 按 Ctrl+A、F9 更新，SEQ 重編號與圖目錄收錄待 Steve 實測（見 5.4、12.2）。</li>
+<li><b>封存不含圖片本體與分享連結：</b>封存只存圖說、編號、表格內容與標記對應，跨環境還原可能出現「圖片遺失」佔位；分享連結還原不復活，需重新建立（見 5.5、第 15 章）。</li>
+<li><b>分享連結等同鑰匙：</b>拿到連結的人都能唯讀檢視並批註，請勿公開張貼；連結只顯示一次、遺失只能撤銷重建（見 13.1）。</li>
+<li><b>自動備份與告警：</b>雲端排程備份在服務休眠時可能延遲；webhook／email 告警目前僅為設定佔位、不實際寄送，以管理頁告警紀錄為準（見 14.3、17.6）。</li>
+<li>文獻 PDF 自 v1.4.1 起存雲端儲存（private bucket），重新部署不再遺失；但切換儲存方式之前上傳的舊 PDF 點開會顯示找不到（404），需重新上傳一次，文獻紀錄不受影響（見 7.3）。重要原文仍建議自己另存備份。</li>
+<li>論文檢查為本機文字比對與清單核對：研究問題解析、圖表掃描可能漏抓或誤抓，需人工檢視補齊；引用品質不判斷引用內容是否正確，不等同 Turnitin，也不能取代指導教授與學校審查（見第 11 章）。</li>
+<li>AI 輔助以 OpenAI 相容格式為準，Anthropic（Claude）原生格式尚未支援。</li>
+<li>雲端主機冷啟動時第一次請求較慢。</li></ul>
+<p class="small">EMBA 論文寫作平台 1.8.16-dev 測試版 by STEVE IOT WORKSHOP　© 2026 STEVE IOT WORKSHOP. All rights reserved.</p>
+<h1>20　送審前檢查清單與 AI 評審（1.8.16-dev 新增）</h1>
+<h2>20.1　送審前檢查清單（側欄「送審檢查」）</h2>
+<p>六項逐項判定，彙總引用交叉核對（11.10）、APA 欄位檢查（7.8）與 B1–B4（11.6–11.9）結果：</p>
+<ol><li>引用與文獻表一一對應且符合 APA 7</li>
+<li>研究缺口與主張有文獻支撐</li>
+<li>文獻方法與樣本數已對過原文</li>
+<li>每個研究問題都有資料來源、訪談題目與分析方法</li>
+<li>分析單位明確，且有降低偏誤的作法</li>
+<li>文體一致，並以自己的話改寫</li></ol>
+<p>每項顯示通過／警告／無法自動判定；無法自動判定的項目（如分析單位、是否自己的話）由你人工勾選確認並可填備註，勾選狀態會保存。清單可匯出 Markdown 或列印，附在送審自我檢查紀錄裡。</p>
+<div class="warn">自動檢查比對的是草稿與文獻庫，關鍵詞／數字比對可能誤報漏報；清單全通過不代表論文沒問題，最終以回原文核對與指導教授判斷為準。</div>
+<figure><img class="" src="images/manual-1.8.16-dev-09-checklist.png" alt="案例圖 20-1　送審前檢查清單：六項自動判定與人工勾選、備註保存，可匯出 Markdown／列印（1.8.16-dev 實擷，示範帳號）。"><figcaption>案例圖 20-1　送審前檢查清單：六項自動判定與人工勾選、備註保存，可匯出 Markdown／列印（1.8.16-dev 實擷，示範帳號）。</figcaption></figure>
+<h2>20.2　AI 評審（側欄「AI 評審」）</h2>
+<p>把「請 AI 扮演評審逐章審閱」的工作法做進平台：意見依六分類整理——<b>引用格式／證據與出處／文獻描述／前後一致／研究方法／文體</b>。三種來源：以你自備金鑰（BYOK）逐章產生（無金鑰誠實回錯誤、不產生假意見，計每日配額，產生過程寫入 AI 紀錄可點擊看原文，見 9.5）；手動新增；匯入（逐行貼上可帶 [分類] 前綴，或貼 JSON 陣列）。</p>
+<p>每條意見可標<b>接受／已修改／拒絕</b>並填理由，也可回到待處理；上方統計與分類／狀態篩選追蹤處理進度。AI 評審意見只是待裁決清單，接受與否、怎麼改，由作者決定；平台不做自動網路查證，意見涉及事實與文獻處請回原文印證後再勾已查證。</p>
+<figure><img class="mid" src="images/manual-1.8.16-dev-08-ai-review.png" alt="案例圖 20-2　AI 評審頁：逐章產生（BYOK）、手動新增、匯入意見與六分類統計（1.8.16-dev 實擷，示範帳號；意見清單在頁面下方逐條裁決）。"><figcaption>案例圖 20-2　AI 評審頁：逐章產生（BYOK）、手動新增、匯入意見與六分類統計（1.8.16-dev 實擷，示範帳號；意見清單在頁面下方逐條裁決）。</figcaption></figure><h1>附錄　版本紀錄</h1>
+<table><tr><th style="width:14%">版本</th><th style="width:16%">日期</th><th>變更摘要</th></tr>
+<tr><td>1.8.16-dev（測試版）</td><td>2026-12-27</td><td>B1 無支撐主張、B2 文獻描述一致性、B3 訪談大綱對應、B4 文體掃描、B5 送審前清單、AI 評審六分類、AI 紀錄原文彈出與採納相似度（&lt;25% 未採納）。本手冊即對應此測試版。</td></tr>
+<tr><td>1.8.15-dev（測試版）</td><td>2026-12-27</td><td>A 引用引擎：敘述式／括號式兩式、文獻類型八種、APA 7 組裝＋Word 斜體／懸掛縮排、APA 排序（可切回舊排序）、引用交叉核對。</td></tr>
+<tr><td>1.8.14-dev（測試版）</td><td>2026-12-27</td><td>匯入表說去重＋草稿清理工具、匯出補洞、APA 檢查＋DOI 重抓、文獻多附件、引用 chip、純文字引用轉標記。</td></tr>
+<tr><td>1.8.13-dev（測試版）</td><td>2026-12-26</td><td>外部 AI PDF 匯入支援無問答標記整理文件依標題逐節切分。</td></tr>
+<tr><td>1.8.12-dev（測試版）</td><td>2026-12-26</td><td>外部 AI 問答 PDF 匯入 AI 紀錄（問答切分、可編輯預覽）。</td></tr>
+<tr><td>1.8.8–1.8.11-dev（測試版）</td><td>2026-12-25～26</td><td>Word 母版匯出修復：圖表標題去重、目錄黑字無底線、關鍵字僅標籤粗體、編號段落懸掛對齊。</td></tr>
+<tr><td>1.8.3–1.8.7-dev（測試版）</td><td>2026-12-25</td><td>章節拖拉排序；自動編號移除，改 ✎ 改名、編號用戶自編；側欄標題與字重修復。</td></tr>
+<tr><td>1.8.2-dev（測試版）</td><td>2026-12-25</td><td>一鍵生成全篇論文架構 48 章＋內建淨化母版。</td></tr>
+<tr><td>1.8.1-dev（測試版）</td><td>2026-12-25</td><td>文獻包（含 PDF）匯出／匯入；AI 自訂提示詞、一般詢問、幻覺防護。</td></tr>
+<tr><td>1.8.0-dev（測試版）</td><td>2026-12-23</td><td>next 隔離開發專案，尚未合併、未部署正式版，待 Steve 測試後決定合併。新增：新手引導六步、登入限流／鎖定與 session 24 小時、範例章節樹、自動儲存草稿保護、全文搜尋取代、編輯器圖片／表格插入與參照、教授唯讀分享連結與段落批註、版本快照／diff／單章還原、回收桶（30 天）、自動定期備份、管理員系統健康與告警紀錄。</td></tr>
+<tr><td>v1.6.11</td><td>2026-12-22</td><td>正式版現行版本。修復 Word 匯入預覽警告框排版（警告文字完整換行、重複標題只列前 5 個）；功能與 v1.6.10 相同。</td></tr>
+<tr><td>v1.6.10</td><td>2026-12-22</td><td>Word 匯入新增「取代章節、保留文獻」模式（見 12.3）。</td></tr>
+<tr><td>v1.6.9</td><td>2026-12-22</td><td>Word 母版補掛（不動章節文獻）；還原舊封存／無母版匯出警告；匯入附加合併防呆確認。</td></tr>
+<tr><td>v1.6.8</td><td>2026-12-21</td><td>管理員儲存空間管理（檔案清單、引用狀態、用量、勾選刪除）；設定頁自行修改密碼；文獻排序中文在前、組內越新越前。Docker 單機版同步 v1.6.9。</td></tr>
+<tr><td>v1.6.7</td><td>2026-12-20</td><td>封存完整性修復：封存／清空／還原涵蓋全部論文記錄（AI 紀錄、原創性報告、研究問題、圖表清單、Word 母版含本體、文獻網路來源欄位），封存後全部重置不留殘留；舊版封存還原相容。Docker 版待雲端版確認後一併更新。</td></tr>
+<tr><td>v1.6.6</td><td>2026-12-20</td><td>修復 v1.6.5 雲端部署建置失敗（部署腳本先 npm ci 安裝相依套件）；功能與 v1.6.5 相同。</td></tr>
+<tr><td>v1.6.5</td><td>2026-12-20</td><td>批次配對 PDF 新增內容配對：瀏覽器讀 PDF 前 2 頁文字（不外傳）比對 DOI／標題／作者／年份，內容 DOI 與文獻不同者排除避免同作者不同篇誤配，加密／掃描圖／大檔只用檔名並標示；同一檔案配多筆自動保留最高分、其餘改配或取消勾選，不再擋整批上傳，手動改選即時重算。Docker 版待雲端版確認後一併更新。</td></tr>
+<tr><td>v1.6.4</td><td>2026-12-19</td><td>批次配對 PDF 新增 Google Drive 來源：瀏覽器端 OAuth 唯讀授權（token 不送伺服器），貼資料夾連結或瀏覽選擇，遞迴掃描子目錄共用配對預覽；配到後記錄 Drive 連結為網路來源（預設）或下載上傳。管理者需設定 Google Client ID（見 6.4），未設定顯示提示不報錯。Docker 版待雲端版確認後一併更新。</td></tr>
+<tr><td>v1.6.3</td><td>2026-12-19</td><td>修復批次配對 PDF 掃描遇壞項目（捷徑、雲端佔位檔、權限、掃描中被移動）整批中止並顯示英文錯誤：改為逐項跳過並列出相對路徑與中文化原因清單，其餘檔案照常配對；備援選法同樣容錯；只有頂層資料夾無法讀取才整體失敗並給中文提示。Docker 版待雲端版確認後一併更新。</td></tr>
+<tr><td>v1.6.2</td><td>2026-12-19</td><td>文獻頁新增批次配對 PDF（選本機資料夾含子目錄掃描，依作者／年份／標題關鍵字／DOI 配對給信心分數，預覽改選與衝突標示，已有原文預設略過，逐筆批次上傳）；文獻新增網路來源欄位（有 DOI 自動帶 DOI 連結，未配到 PDF 可填寫並附 Scholar／Crossref 查詢連結，三類來源完整度清單，清單顯示來源狀態，匯出帶 url）；PDF 上傳改驗內容。Docker 版待雲端版確認後一併更新。</td></tr>
+<tr><td>v1.6.1</td><td>2026-12-19</td><td>雲端小修：引用品質與引用密度計入內文純文字引用（作者，年份）／作者（年份）並與標記去重，統計卡標示口徑；全站字數統一（不含空白與引用標記）；段落分布標示門檻、超長段數字顯示修復；文獻搜尋含標籤；英文作者「Surname, A.」格式解析修復；任務筆記空白提示。Docker 版待雲端版確認後一併更新。</td></tr>
+<tr><td>v1.6.0</td><td>2026-12-18</td><td>新增「論文檢查」頁：論證一致性研究問題對照表（可從緒論解析）、圖表管理（掃描內文登記、編號與母版目錄對照）、引用品質（近十年比例、二手引用與閱讀狀態、各章引用密度）、章節字數與結構配比。手冊新增第 10 章，其餘章號順延。雲端版先行，Docker 指南與部署手冊待測試通過後一併更新。</td></tr>
+<tr><td>v1.4.10</td><td>2026-12-18</td><td>寫作頁引用搜尋擴大到關鍵字／中文摘要／標籤／出處並標示命中欄位；新增「推薦引用」依游標段落本機推薦文獻；參考文獻排序改中文在前、英文在後，組內年份由舊到新（數字編號維持出現順序）。</td></tr>
+<tr><td>v1.4.9</td><td>2026-12-17</td><td>修復母版匯出遺失目錄／圖目錄／表格目錄：目錄區段落一律原封保留，已匯入的母版不用重新匯入，重新匯出即恢復。</td></tr>
+<tr><td>v1.4.8</td><td>2026-12-17</td><td>新增匯入文件當匯出母版：確認匯入時原檔存為母版，匯出沿用原格式、頁首頁尾、目錄三頁與圖表，只換平台最新內容；匯出區顯示母版、可移除，無母版維持一般匯出。</td></tr>
+<tr><td>v1.4.7</td><td>2026-12-17</td><td>匯入 Word 的參考文獻預設「已引用」、匯出全部保留，改為候選或刪除才排除；重新匯入時重複文獻自動升級。</td></tr>
+<tr><td>v1.4.6</td><td>2026-12-17</td><td>匯入 Word 自動讀入封面基本資料（中英文題目、指導教授、姓名、學號、學程），只補空白、不覆蓋已填值。</td></tr>
+<tr><td>v1.4.5</td><td>2026-12-17</td><td>匯入 Word 自動補回章節編號（多層次清單第1章／1.1／1.1.1），編號寫在標題文字裡的不重複補。</td></tr>
+<tr><td>v1.5.0（已撤銷）</td><td>2026-12-17</td><td>原「Word 匯出自動套用論文範本樣式」排版不符預期，已撤銷並退回 v1.4.4 匯出模式，後續由 v1.4.8 母版匯出取代。請勿再使用 v1.5.0。</td></tr>
+<tr><td>v1.4.4</td><td>2026-12-16</td><td>修復中文檔名 PDF 開啟／下載顯示 500 錯誤，中文檔名現在可正常下載。手冊更新封面與頁首版號、目錄更新重點、第 6 章 PDF 上傳與開啟原文說明、第 14 章常見問題與第 15 章已知限制。</td></tr>
+<tr><td>v1.4.3</td><td>2026-12-16</td><td>修復「開啟原文」被瀏覽器彈出視窗阻擋、點了沒反應的問題，原文改在新分頁正常開啟。</td></tr>
+<tr><td>v1.4.2</td><td>2026-12-16</td><td>修復文獻 PDF 上傳：金鑰清洗、sb_secret 金鑰支援、儲存檔名改 ASCII，避免上傳失敗。</td></tr>
+<tr><td>v1.4.1</td><td>2026-12-16</td><td>雲端版文獻 PDF 改存 Supabase Storage（private bucket），重新部署不再遺失。切換前上傳的舊 PDF 需重新上傳一次，文獻紀錄不受影響。</td></tr>
+<tr><td>v1.4.0</td><td>2026-12-15</td><td>新增 Docker 單機版：可在自己電腦安裝使用，功能與雲端版相同（另有《Docker 單機版安裝與使用指南》）。</td></tr>
+<tr><td>v1.3.0</td><td>2026-12-15</td><td>平台新增「原創性自我檢查」：草稿與自己文獻庫重疊、引用完整性、重複段落檢查，歷史報告存檔並自動寫入 AI 紀錄。手冊新增第 9 章專章說明（含定位與限制聲明），其餘章號順延；功能總覽、介面導覽、常見問題與已知限制同步更新。</td></tr>
+<tr><td>v1.2.0</td><td>2026-12-15</td><td>帳號申請核准制、換帳號註冊身分確認、管理員待審核申請與同學帳號管理說明。</td></tr>
+<tr><td>v1.1.0</td><td>2026-12-14</td><td>補充管理員停用／刪除用戶與已刪除用戶備份說明。</td></tr>
+<tr><td>v1.0.0</td><td>2026-12-14</td><td>初版：註冊登入、寫作、引用、文獻、AI 輔助與紀錄、Word 匯出匯入、封存、任務筆記與常見問題。</td></tr></table>
+<p>本手冊對應平台 <b>1.8.16-dev 測試版</b>（next 隔離開發專案，Docker 本機版），尚未合併、未部署到雲端正式版；雲端正式版仍為 v1.6.11，其手冊未被本冊覆寫。平台功能若有更新，請以平台畫面實際顯示為準；找不到新功能時先按 Ctrl+Shift+R 強制重新整理，並確認開啟的是本機測試版環境（localhost:8001）且頁尾版號為 1.8.16-dev。</p></body></html>
