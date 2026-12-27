@@ -2,14 +2,14 @@
 chcp 65001 >nul
 setlocal
 cd /d "%~dp0"
-title EMBA 論文平台 NEXT 1.8.16-dev - 啟動
+title EMBA 論文平台 NEXT 1.8.17-dev - 啟動
 
-set IMAGE=emba-thesis-platform-next:1.8.16-dev
-set TAR=emba-thesis-platform-next-1.8.16-dev.tar
+set IMAGE=emba-thesis-platform-next:1.8.17-dev
+set TAR=emba-thesis-platform-next-1.8.17-dev.tar
 set URL=http://localhost:8001
 
 echo ============================================
-echo  EMBA 論文平台 NEXT 1.8.16-dev（本機測試版）
+echo  EMBA 論文平台 NEXT 1.8.17-dev（本機測試版）
 echo  網址：%URL%
 echo ============================================
 echo.
