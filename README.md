@@ -4,15 +4,27 @@
 > 本 repo 發布 NEXT 隔離測試版，**尚未合併、未部署雲端**。
 > 雲端正式版仍為 **v1.6.11**：https://thesis.stevewang1122.com/ ，正式 Docker 版在 Embat repo。本 repo 與正式版完全分開，測試不會碰到正式資料。
 
-## 下載（Release 資產）
+## 下載
 
-- `emba-thesis-platform-next-1.8.16-dev-source.tar.gz` — 原始碼＋Dockerfile＋docker-compose.yml（本機 build image `emba-thesis-platform-next:1.8.16-dev`）
-- `emba-next-bat-1.8.16-dev.zip` — Windows 啟動/停止/備份 bat
-- `EMBA論文寫作平台_用戶使用手冊_1.8.16-dev測試版.pdf` — 用戶使用手冊（66 頁）
+**👉 [v1.8.16-dev Release 下載頁](https://github.com/oink3388-IoT/Embat-Next/releases/tag/v1.8.16-dev)**（測試版 / Pre-release）
 
-說明書 HTML 版也在本 repo：`docs/manual-1.8.16-dev.html`（每次更新同步放本 repo）。
+- **Docker image tar（安裝用這個）**：[emba-thesis-platform-next-1.8.16-dev.tar](https://github.com/oink3388-IoT/Embat-Next/releases/download/v1.8.16-dev/emba-thesis-platform-next-1.8.16-dev.tar)
+- **說明書 PDF**：在 [Release 資產](https://github.com/oink3388-IoT/Embat-Next/releases/tag/v1.8.16-dev) 下載（66 頁）；HTML 版也在本 repo：[docs/manual-1.8.16-dev.html](docs/manual-1.8.16-dev.html)（每次更新同步放本 repo）
+- `emba-next-bat-1.8.16-dev.zip` — Windows 啟動/停止/備份 bat（Release 資產）
+- `emba-thesis-platform-next-1.8.16-dev-source.tar.gz` — 原始碼＋Dockerfile＋docker-compose.yml（Release 資產，想自己 build image 時用）
 
-## 安裝（Windows + Docker Desktop）
+### 安裝三步驟（Windows + Docker Desktop）
+
+1. 下載 tar（連結在上方），安裝並啟動 Docker Desktop，等它顯示 Running。
+2. 載入 image：
+
+   ```powershell
+   docker load -i emba-thesis-platform-next-1.8.16-dev.tar
+   ```
+
+3. 執行 `start-next.bat`（本 repo 根目錄，或 bat zip 解壓後），瀏覽器開啟 http://localhost:8001 。首次登入 `admin` / `admin`，登入後強制改密碼。
+
+## 安裝（自己 build 原始碼）
 
 1. 安裝並啟動 Docker Desktop，等它顯示 Running。
 2. 解壓原始碼 tar.gz 到一個資料夾，bat zip 解壓到同一資料夾。
