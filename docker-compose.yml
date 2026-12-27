@@ -1,4 +1,4 @@
-# EMBA 論文寫作平台 — Docker 單機版（NEXT 隔離測試，1.8.16-dev）
+# EMBA 論文寫作平台 — Docker 單機版（NEXT 隔離測試，1.8.17-dev）
 # 用法：docker compose up -d --build → 開 http://localhost:8001
 # （首次 admin / admin，登入後強制改密碼）
 # 隔離設計：host port 8001、container emba-thesis-next、volume
@@ -7,7 +7,7 @@
 # Docker/Embat 發行包的安裝腳本），請直接用 docker compose。
 services:
   emba-thesis-next:
-    image: emba-thesis-platform-next:1.8.16-dev
+    image: emba-thesis-platform-next:1.8.17-dev
     build: .
     container_name: emba-thesis-next
     ports:
