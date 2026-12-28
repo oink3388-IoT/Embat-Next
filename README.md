@@ -1,17 +1,17 @@
 # Embat-Next — EMBA 論文寫作平台 NEXT 測試版（Docker）
 
-> **版本：1.8.17-dev（測試版 / Pre-release）**
+> **版本：1.8.18-dev（測試版 / Pre-release）**
 > 本 repo 發布 NEXT 隔離測試版，**尚未合併、未部署雲端**。
 > 雲端正式版仍為 **v1.6.11**：https://thesis.stevewang1122.com/ ，正式 Docker 版在 Embat repo。本 repo 與正式版完全分開，測試不會碰到正式資料。
 
 ## 下載
 
-**👉 [v1.8.17-dev Release 下載頁](https://github.com/oink3388-IoT/Embat-Next/releases/tag/v1.8.17-dev)**（測試版 / Pre-release）
+**👉 [v1.8.18-dev Release 下載頁](https://github.com/oink3388-IoT/Embat-Next/releases/tag/v1.8.18-dev)**（測試版 / Pre-release）
 
-- **Docker image tar（安裝用這個）**：[emba-thesis-platform-next-1.8.17-dev.tar](https://github.com/oink3388-IoT/Embat-Next/releases/download/v1.8.17-dev/emba-thesis-platform-next-1.8.17-dev.tar)
-- **說明書 PDF**：[EMBA-Thesis-Platform-Manual-1.8.17-dev.pdf](https://github.com/oink3388-IoT/Embat-Next/releases/download/v1.8.17-dev/EMBA-Thesis-Platform-Manual-1.8.17-dev.pdf)（67 頁）；HTML 版也在本 repo：[docs/manual-1.8.17-dev.html](docs/manual-1.8.17-dev.html)（每次更新同步放本 repo）
-- `emba-next-bat-1.8.17-dev.zip` — Windows 啟動/停止/備份 bat（Release 資產）
-- `emba-thesis-platform-next-1.8.17-dev-source.tar.gz` — 原始碼＋Dockerfile＋docker-compose.yml（Release 資產，想自己 build image 時用）
+- **Docker image tar（安裝用這個）**：[emba-thesis-platform-next-1.8.18-dev.tar](https://github.com/oink3388-IoT/Embat-Next/releases/download/v1.8.18-dev/emba-thesis-platform-next-1.8.18-dev.tar)
+- **說明書 PDF**：[EMBA-Thesis-Platform-Manual-1.8.18-dev.pdf](https://github.com/oink3388-IoT/Embat-Next/releases/download/v1.8.18-dev/EMBA-Thesis-Platform-Manual-1.8.18-dev.pdf)（67 頁）；HTML 版也在本 repo：[docs/manual-1.8.18-dev.html](docs/manual-1.8.18-dev.html)（每次更新同步放本 repo）
+- `emba-next-bat-1.8.18-dev.zip` — Windows 啟動/停止/備份 bat（Release 資產）
+- `emba-thesis-platform-next-1.8.18-dev-source.tar.gz` — 原始碼＋Dockerfile＋docker-compose.yml（Release 資產，想自己 build image 時用）
 
 ### 安裝三步驟（Windows + Docker Desktop）
 
@@ -19,7 +19,7 @@
 2. 載入 image：
 
    ```powershell
-   docker load -i emba-thesis-platform-next-1.8.17-dev.tar
+   docker load -i emba-thesis-platform-next-1.8.18-dev.tar
    ```
 
 3. 執行 `start-next.bat`（本 repo 根目錄，或 bat zip 解壓後），瀏覽器開啟 http://localhost:8001 。首次登入 `admin` / `admin`，登入後強制改密碼。
@@ -57,9 +57,12 @@ docker compose up -d --build
 - 停止：`stop-next.bat` 或 `docker compose down`
 - 備份：`backup-next.bat`（備份 volume 資料）；也建議定期在平台內匯出封存 JSON 與文獻 bundle。
 
-## 版本說明（1.8.17-dev 重點）
+## 版本說明（1.8.18-dev 重點）
 
-- 引用 chip 選單加文獻附件清單：寫作頁點引用標記，原文/譯稿/補充/筆記附件逐項點開另開分頁（主 PDF／Gemini／DOI 保留）
+- 修「換資料夾啟動論文不見」volume 根因：資料 volume 名稱固定 `emba-next-data`（compose 寫死 name），compose 與 start-next.bat 共用同一資料庫
+- start-next.bat 遷移保護：偵測舊前綴 volume（`*_emba-next-data`），正式 volume 為空時跳警告並給複製遷移指令，不靜默開空機
+- backup-next.bat 備份前驗證 volume 非空，空則中止，不產生假備份
+- 1.8.17-dev：引用 chip 選單加文獻附件清單（原文/譯稿/補充/筆記點開另開分頁）
 - 以下為 1.8.16-dev 以前功能：
 
 - 引用引擎：敘述式/括號式引用、文獻類型八種、APA 7 組裝＋斜體、APA 檢查＋DOI 重抓、APA 排序

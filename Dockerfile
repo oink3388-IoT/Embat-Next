@@ -1,4 +1,4 @@
-# EMBA 論文寫作平台 — Docker 單機版 NEXT 1.8.17-dev（單一 image：前端 + 後端 + SQLite）
+# EMBA 論文寫作平台 — Docker 單機版 NEXT 1.8.18-dev（單一 image：前端 + 後端 + SQLite）
 # 同學用法見 docker-compose.yml 與說明文件；雲端版仍用 backend/Dockerfile，不受影響。
 
 # ---- Stage 1: 建置前端 ----
@@ -11,7 +11,7 @@ RUN npm run build
 
 # ---- Stage 2: Python runtime ----
 FROM python:3.12-slim
-LABEL org.opencontainers.image.version="1.8.17-dev" \
+LABEL org.opencontainers.image.version="1.8.18-dev" \
       org.opencontainers.image.title="emba-thesis-platform-next"
 WORKDIR /app
 COPY backend/requirements.txt .

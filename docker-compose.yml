@@ -1,4 +1,4 @@
-# EMBA 論文寫作平台 — Docker 單機版（NEXT 隔離測試，1.8.17-dev）
+# EMBA 論文寫作平台 — Docker 單機版（NEXT 隔離測試，1.8.18-dev）
 # 用法：docker compose up -d --build → 開 http://localhost:8001
 # （首次 admin / admin，登入後強制改密碼）
 # 隔離設計：host port 8001、container emba-thesis-next、volume
@@ -7,7 +7,7 @@
 # Docker/Embat 發行包的安裝腳本），請直接用 docker compose。
 services:
   emba-thesis-next:
-    image: emba-thesis-platform-next:1.8.17-dev
+    image: emba-thesis-platform-next:1.8.18-dev
     build: .
     container_name: emba-thesis-next
     ports:
@@ -22,3 +22,8 @@ services:
 
 volumes:
   emba-next-data:
+    # 固定 volume 名稱，不隨資料夾名改變（1.8.18-dev 修復）：
+    # 未寫死時 compose 會加 <資料夾名>_ 前綴，換資料夾啟動就掛到
+    # 空 volume、看似論文不見，且與 start-next.bat / backup-next.bat
+    # 用的無前綴 emba-next-data 不是同一個資料庫（假備份）。
+    name: emba-next-data

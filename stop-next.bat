@@ -2,7 +2,7 @@
 chcp 65001 >nul
 setlocal
 cd /d "%~dp0"
-title EMBA 論文平台 NEXT 1.8.17-dev - 停止
+title EMBA 論文平台 NEXT 1.8.18-dev - 停止
 
 echo 停止 NEXT 測試版（資料 volume emba-next-data 保留，不會刪除）...
 echo.
