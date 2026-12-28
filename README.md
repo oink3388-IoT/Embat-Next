@@ -1,8 +1,8 @@
-# Embat-Next — EMBA 論文寫作平台 NEXT 測試版（Docker）
+# Embat-Next — EMBA 論文寫作平台 Docker 單機版
 
-> **版本：1.8.18-dev（測試版 / Pre-release）**
-> 本 repo 發布 NEXT 隔離測試版，**尚未合併、未部署雲端**。
-> 雲端正式版仍為 **v1.6.11**：https://thesis.stevewang1122.com/ ，正式 Docker 版在 Embat repo。本 repo 與正式版完全分開，測試不會碰到正式資料。
+> **Docker 版版本：1.8.18-dev（Pre-release）**
+> NEXT 功能已合併至雲端正式版並部署 **v1.8.23**：https://thesis.stevewang1122.com/
+> 雲端版較新（含附件待補還原、文獻包分片/直傳上傳修復）；Docker 單機版停在 1.8.18-dev，功能大致一致，擇一使用即可：資料全在本機用 Docker，免安裝用雲端。
 
 ## 下載
 
@@ -75,6 +75,6 @@ docker compose up -d --build
 
 ## 注意
 
-- 本版為測試版，功能與格式仍可能調整；重要論文請保留 Word 母版與封存備份。
+- Docker 版為 Pre-release，雲端版（v1.8.23）為正式版且較新；重要論文請保留 Word 母版與封存備份。
 - AI 功能為 BYOK（自備 LLM API 金鑰），平台不提供金鑰；金鑰只存本機資料庫，不要分享。
 - 問題回報請附版本號（頁尾顯示）與截圖。
